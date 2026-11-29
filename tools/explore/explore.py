@@ -273,9 +273,15 @@ def cmd_aihot(a):
     不装它的 skill（安装脚本带去重统计 ID），直接调公开接口；User-Agent 用通用写法。"""
     import urllib.request
     url = "https://aihot.news/api/v1/items?window=24h&limit=100" + ("&mode=all" if a.all else "")
-    req = urllib.request.Request(url, headers={"User-Agent": "weird-knowledge-research-bot"})
+    # 2026-11-29 起 AIHOT 只发压缩内容，不带 Accept-Encoding 会回 406
+    req = urllib.request.Request(url, headers={"User-Agent": "weird-knowledge-research-bot",
+                                               "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        items = json.load(r)["items"]
+        raw = r.read()
+        if r.headers.get("Content-Encoding") == "gzip":
+            import gzip
+            raw = gzip.decompress(raw)
+        items = json.loads(raw)["items"]
     keys, pool = known_keys(), read_jsonl(POOL)
     expire(pool)
     rid, added = now().strftime("%Y%m%d-%H%M") + "-aihot", 0
