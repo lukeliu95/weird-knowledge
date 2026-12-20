@@ -21,7 +21,7 @@ lukeeMind 不再读自己那份，改读提问方用 --profile-file、--choices-
                   [--profile-file …] [--choices-file …]
                                    用 private/l3 的旧选择题回测（只用更早的题做例子）
 """
-import argparse, collections, datetime as dt, hashlib, json, re, sys
+import argparse, collections, contextlib, datetime as dt, fcntl, hashlib, json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -61,6 +61,15 @@ def read_jsonl(p):
 
 def write_jsonl(p, rows):
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+@contextlib.contextmanager
+def asks_lock():
+    """几个会话同时提问、回填时排队写，免得整份重写把别人刚加的行盖掉"""
+    DIR.mkdir(parents=True, exist_ok=True)
+    with open(DIR / "asks.lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
 
 
 def parse_options(s):
@@ -269,7 +278,7 @@ def cmd_ask(a):
     res["profile_given"] = bool(profile)
     rid = now().strftime("%Y%m%d-%H%M%S-") + hashlib.sha1(a.question.encode()).hexdigest()[:6]
     DIR.mkdir(parents=True, exist_ok=True)
-    with open(ASKS, "a") as f:
+    with asks_lock(), open(ASKS, "a") as f:
         f.write(json.dumps({"id": rid, "at": now().isoformat(timespec="seconds"), "from": a.from_, "client": a.client,
                             "question": a.question, "context": context, **res, "luke": "", "luke_note": ""},
                            ensure_ascii=False) + "\n")
@@ -277,6 +286,11 @@ def cmd_ask(a):
 
 
 def cmd_record(a):
+    with asks_lock():
+        _record(a)
+
+
+def _record(a):
     rows = read_jsonl(ASKS)
     hit = [r for r in rows if r["id"] == a.id]
     if not hit:
