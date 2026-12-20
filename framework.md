@@ -156,9 +156,9 @@
 - 没想清楚的问题：日本市场的获客渠道（展会、冷邮件、表单营销、合作伙伴）现在哪个还在红利期？要用你自己的回信数据按季度看，而不是照搬别人前几年的打法。
 - 第 12 轮证据：[冷邮件外包商的自测](clips/2026-11-18-coldemailchris-stop-ai-personalized-first-lines.md)称 AI 写的个性化开头回复率只有 0.27%（厂商自述，没给样本量）；独立研究 Defau 2023 发现“标题里写名字”的效果已经复现不出来，作者推测是用的人太多。人人都会用的个性化手法，效果会被挤平。
 
-### 原则 10：转述每多一层就多走样一层：下结论前回到一手材料
+### 原则 10：转述每多一层就多走样一层：下结论前回到一手材料；引用经典研究时，再查一次后来有没有重做出来
 
-- 状态：已确认（2026-10-18，第 2 轮新增）
+- 状态：已确认（2026-10-18，第 2 轮新增）；2026-12-20 加了后半句（引用经典研究那句），Luke 同意
 - 支撑的新知识：[Jeff Dean 一小时讲 AI 系统](clips/2026-10-18-huxlab-jeff-dean-ai-course-hour.md)、[X推荐算法权重表：回复比点赞值钱](clips/2026-10-18-ityouknows-x-algorithm-weights-reply-vs-like.md)、[传闻：头部实验室已实现自我改进](clips/2026-10-18-maxforai-frontier-labs-rsi-claim.md)、[亿万富翁 42 分钟讲清全球经济运转](clips/2026-10-18-engmoelgaraihy-billionaire-global-economy-video.md)，以及这一轮核对时抓到走样的 [黄亚生预测中国模式走到尽头](clips/2026-10-18-bingliu34173809-huang-yasheng-china-model.md)、[Claude Code之父的三条心得](clips/2026-10-18-ayi-ainotes-boris-cherny-workflow-three-rules.md)、[哈萨比斯：懂 AI 的一个人胜过团队](clips/2026-10-18-anatolikopadze-hassabis-ai-person-outperforms-team.md)（共 7 条）
 - 对应的源知识：[一手史料（原始资料）](roots/primary-source.md)、[传递链方法（传话实验）](roots/transmission-chain-method.md)、[信息处理不等式](roots/data-processing-inequality.md)
 - 第 3 轮新增：这一轮 7 条里有 4 条的转述和原文对不上：[Terminal-RSI：两轮自重写加强化学习，27B 终端 agent 从 51.7% 涨到 86.5%](clips/2026-10-18-nft-chen-terminal-rsi-recursive-self-improvement.md)、[GLM 5.3 只靠后训练大涨，被 SemiAnalysis 嘉宾称为警钟](clips/2026-10-18-nft-chen-glm-5-3-post-training-wake-up-call.md)、[常驻 agent 的 6 层结构（推文作者据 OpenAI 资料自制的 PDF）](clips/2026-10-18-choopyplug1-openai-always-on-agent-six-layers.md)、[保险建议：孩子重疾险在香港买，成人买医疗险不买重疾](clips/2026-10-18-captainlufei999-insurance-advice-hk-critical-illness.md)（共 11 条）
