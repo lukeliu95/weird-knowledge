@@ -7,9 +7,9 @@ published: 2026-11-23 15:42 UTC
 saved: 2026-11-24
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
-kind:
-topic:
+status: 已归档
+kind: 观点
+topic: 其他
 roots: []
 ---
 

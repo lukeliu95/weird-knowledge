@@ -7,9 +7,9 @@ published: 2026-11-28 09:41 UTC
 saved: 2026-11-29
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
-kind:
-topic:
+status: 已归档
+kind: 观点
+topic: Agent 与 Skill
 roots: []
 ---
 

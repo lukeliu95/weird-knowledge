@@ -8,8 +8,8 @@ saved: 2026-12-06
 why: "X 点赞（批量导入）"
 related_principles: []
 status: 未整理
-kind:
-topic:
+kind: 观点
+topic: 编程智能体
 roots: []
 ---
 
