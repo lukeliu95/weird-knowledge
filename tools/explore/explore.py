@@ -302,7 +302,7 @@ def cmd_aihot(a):
 
 
 # ---------- 打分 ----------
-SYS = "你在模拟一个具体的人：Luke。判断他看到这条内容时，会不会想点开看、会不会点赞或收藏。只回答一个字母：A 表示想看，B 表示不想看。"
+SYS = E.SYS   # 和点赞预测同一句
 
 
 def positives():
@@ -313,11 +313,12 @@ def positives():
 
 
 def explore_prompt(r, profile, examples):
+    """2026-12-20 起用点赞预测那种问法（"刷到会不会点赞"），不再问"想不想看"：答过的 93 条日报上 AUC 0.579 对 0.493（Luke 选了换）。"""
     return "\n\n".join([
         "【Luke 的档案】\n" + profile,
-        "【他以前点赞过、说想看的相似内容】\n" + "\n\n".join(f"- {e['text'][:400]}" for e in examples),
-        f"【要判断的内容】来源：{r['source']}　作者：{r['author']}\n标题：{r['title']}\n{r['snippet'][:1200]}\n（一句话说明：{r['what']}）",
-        "Luke 会想看这条吗？A 想看，B 不想看。只回答一个字母。"])
+        "【他以前点赞过的相似推文】\n" + "\n\n".join(f"- {e['text'][:400]}" for e in examples),
+        f"【要判断的推文】作者 @{r['author']}\n{r['title']}\n{r['snippet'][:1200]}",
+        "Luke 会点赞这条推文吗？A 会，B 不会。只回答一个字母。"])
 
 
 def local_p(text):
