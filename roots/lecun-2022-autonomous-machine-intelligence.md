@@ -29,3 +29,4 @@ LeCun 的立场论文：要让机器像人和动物一样学习，需要能预�
 |---|---|---|
 | [LeCun：下个万亿AI公司不靠LLM](../clips/2026-10-18-phosphenq-lecun-lecture-beyond-llms.md) | 直接源自 | 强 |
 | [合成数据与苦涩的教训讨论](../clips/2026-10-18-dotey-synthetic-data-bitter-lesson.md) | 直接源自 | 强 |
+| [网传“彻底解决 JEPA”的演示：据说 1800 万参数、十几条仿真轨迹就能零样本上真机，论文和代码都还没有](../clips/2026-12-15-maxforai-jepa-claim-18m-robot-zero-shot.md) | 直接源自 | 强 |

@@ -27,3 +27,4 @@ verified: true
 | 新知识 | 关系 | 强弱 |
 |---|---|---|
 | [Juchats谈AI搜索产品思路](../clips/2026-10-18-cydiar404-ai-search-product-design.md) | 直接源自 | 强 |
+| [Anthropic 开源 Knowledge Wiki：先让 agent 读一遍文档建知识库，再让便宜模型回答](../clips/2026-11-30-aibuilderclub-anthropic-knowledge-wiki-cheap-model-answers.md) | 相近 | 弱（模型复核通过） |

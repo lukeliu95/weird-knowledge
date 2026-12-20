@@ -36,3 +36,4 @@ verified: true
 | [把 AI Coding 经验沉淀成给 Agent 复用的最佳实践](../clips/2026-10-29-hitw93-ai-coding-best-practice-rules.md) | 相近 | 弱（模型复核通过） |
 | [Tw93 把 AI 编程习惯写成 20 条规则（英文版）](../clips/2026-10-30-hitw93-twenty-ai-coding-rules-english.md) | 相近 | 弱（模型复核通过） |
 | [Magpie 三循环开发：把用户反馈、验收与复盘接在一起（转述）](../clips/2026-11-10-xulijian1994-magpie-three-loops-auto-dev-workflow.md) | 相近 | 弱（模型复核通过） |
+| [MiniMax Code 研发负责人推荐 Claude Code 团队文章：最佳实践的重点从写提示词移到搭环境](../clips/2026-12-20-ronny-minimax-rethinking-claude-code-best-practices.md) | 直接源自 | 强 |

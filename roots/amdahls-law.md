@@ -27,3 +27,5 @@ verified: true
 | 新知识 | 关系 | 强弱 |
 |---|---|---|
 | [Anthropic 多智能体研究系统详解](../clips/2026-10-18-oran-ge-anthropic-multi-agent-research.md) | 相近 | 弱（模型复核通过） |
+| [MiniMax：用数学给 agent harness 建模，把效率当优化目标并开源](../clips/2026-12-10-ronny-minimax-minimax-harness-efficiency-math-model.md) | 直接源自 | 强 |
+| [宝玉转述 Anthropic 的 AI 原生开发流程：写代码变快后，瓶颈移到计划、评审测试和部署](../clips/2026-12-06-dotey-anthropic-ai-native-sdlc-playbook.md) | 直接源自 | 强 |

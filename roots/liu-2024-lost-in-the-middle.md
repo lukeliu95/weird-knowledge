@@ -27,3 +27,4 @@ verified: true
 | 新知识 | 关系 | 强弱 |
 |---|---|---|
 | [编程 agent 的经验记忆，难点不在找得准，而在存成什么样、什么时候给、给完就撤：修复率 24.9% 到 27.6%，成本降 17%，但对最强的模型反而有害](../clips/2026-10-22-chen-rem-experience-memory-coding-agents.md) | 直接源自 | 强 |
+| [Anthropic 2024 年的建议：资料在 20 万 token 以内，可以不用 RAG，全文放进提示词加缓存](../clips/2026-11-23-nasuvit-z-nasuvit-z-skip-rag-full-context-prompt-caching.md) | 挑战 | 弱（模型复核通过） |

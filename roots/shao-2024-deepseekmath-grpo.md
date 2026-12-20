@@ -25,3 +25,4 @@ verified: true
 
 | 新知识 | 关系 | 强弱 |
 |---|---|---|
+| [2025 年的一篇论文：用进化策略微调大模型，不用反向传播，在 Countdown 算数题上胜过 GRPO 和 PPO](../clips/2026-11-27-crazyshyyt-evolution-strategies-beat-rl-finetune.md) | 挑战 | 弱（模型复核通过） |

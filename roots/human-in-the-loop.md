@@ -29,3 +29,5 @@ verified: true
 | [吴恩达讲做产品的三个循环](../clips/2026-10-18-andrewyng-andrew-ng-three-product-loops.md) | 直接源自 | 强 |
 | [Operator靠CUA操作屏幕的原理](../clips/2026-10-18-dotey-openai-operator-cua-how.md) | 相近 | 弱（模型复核通过） |
 | [人在回路里只是摆设：agent 用得越久，人越没本事审它，要在产品和组织两头给人加"认知脚手架](../clips/2026-10-22-mitchell-agents-push-humans-out-of-loop.md) | 挑战 | 强 |
+| [Harrison Chase：工单系统能帮智能体解决规格与验收、等人批准、长任务记状态三类难题](../clips/2026-12-07-hwchase17-hwchase17-ticketing-systems-for-agent-engineering.md) | 直接源自 | 强 |
+| [Dario：AI 立法五原则，包括给递归自我改进限速](../clips/2026-12-01-darioamodei-pace-the-frontier-part-two.md) | 相近 | 弱（模型复核通过） |

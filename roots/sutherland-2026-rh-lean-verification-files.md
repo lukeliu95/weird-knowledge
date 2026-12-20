@@ -17,6 +17,7 @@ verified: true
 
 - RH Lean proof: verification files，Andrew Sutherland，math.mit.edu，页面更新于 2026-11-22 16:20 UTC，https://math.mit.edu/~drew/grh/
 - 争议：个人核验页，不是 MIT 的机构声明；截至 2026-11-22 16:20 UTC，Lean 官方内核对完整导出文件的复查和 lake comparator 端到端两项仍在运行（各模块已逐个通过 Lean 内核）。
+- 更新（2026-12-20 第 13 轮）：核验页 2026-11-27 更新，写明所有检查已跑完并通过，上面那两项不再是未完成。克雷数学研究所的声明说，离“严格的人类理解”还有艰难的路（https://www.claymath.org/news/millennium-prize-problems-update/ ）。截至本轮没查到期刊同行评审。
 
 ## 更底层的源头
 

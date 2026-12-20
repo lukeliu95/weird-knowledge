@@ -38,3 +38,6 @@ AI 系统反复设计出比自己更强的下一代，可能引发「智能爆�
 | [RRSI：agent 自己改 harness 会"背题"，Google Cloud AI Research 等把机器学习的正则化搬进来：每轮少改、记住试错、先筛泄题、涨分要超过噪声、多花的 token 要用涨分换、没用的就删；换考卷后也能涨分，比不加正则化的自我改进省约 30% token（比原始 harness 还是更贵）](../clips/2026-10-25-xia-rrsi-regularized-harness-self-improvement.md) | 直接源自 | 强 |
 | [作者判断奇点已开始：研发证据、反方理由与2027—2031年预测](../clips/2026-11-07-milesdeutscher-singularity-five-year-forecast.md) | 直接源自 | 强 |
 | [发帖人称 Anthropic 路演图显示算法效率超指数提升（图无刻度，仅为示意）](../clips/2026-11-18-hilbertspaess-anthropic-roadshow-compute-efficiency.md) | 直接源自 | 弱（模型复核通过） |
+| [Alexandr Wang 推断：黎曼猜想被证明后，智力不再是瓶颈，超级智能正在到来](../clips/2026-11-23-alexandr-wang-superintelligence-is-arriving.md) | 直接源自 | 强 |
+| [Dario：AI 立法五原则，包括给递归自我改进限速](../clips/2026-12-01-darioamodei-pace-the-frontier-part-two.md) | 直接源自 | 强 |
+| [Anthropic 推迟下一代预训练转投安全，Dario 提五条 AI 立法原则](../clips/2026-12-01-dotey-anthropic-delay-pretraining-five-principles.md) | 直接源自 | 强 |

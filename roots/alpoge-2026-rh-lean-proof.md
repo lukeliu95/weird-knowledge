@@ -34,3 +34,4 @@ verified: true
 | [Lean FRO 和 Mathlib 发声明：验证了黎曼猜想的 Lean 证明](../clips/2026-11-23-leanprover-lean-mathlib-statement-riemann-proof.md) | 直接源自 | 强 |
 | [5 分钟讲清 Claude 参与证明黎曼猜想这件事](../clips/2026-11-23-dotey-riemann-hypothesis-claude-explainer.md) | 直接源自 | 强 |
 | [帖子称黎曼猜想 Lean 证明“零报错、没人看得懂”（夸大：是社区背书，人还没完全读懂）](../clips/2026-11-23-rachelrifx-riemann-proof-verified-nobody-understands.md) | 直接源自 | 强 |
+| [Alexandr Wang 推断：黎曼猜想被证明后，智力不再是瓶颈，超级智能正在到来](../clips/2026-11-23-alexandr-wang-superintelligence-is-arriving.md) | 直接源自 | 强 |

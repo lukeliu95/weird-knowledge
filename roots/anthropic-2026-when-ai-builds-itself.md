@@ -27,3 +27,4 @@ Anthropic自报AI参与研发增加，同时明确完整自主设计后继模型
 | 新知识 | 关系 | 强弱 |
 |---|---|---|
 | [作者判断奇点已开始：研发证据、反方理由与2027—2031年预测](../clips/2026-11-07-milesdeutscher-singularity-five-year-forecast.md) | 直接源自 | 强 |
+| [Alexandr Wang 推断：黎曼猜想被证明后，智力不再是瓶颈，超级智能正在到来](../clips/2026-11-23-alexandr-wang-superintelligence-is-arriving.md) | 挑战 | 弱（模型复核通过） |

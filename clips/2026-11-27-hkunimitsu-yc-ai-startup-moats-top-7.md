@@ -1,5 +1,5 @@
 ---
-title: "YC 列的 AI 创业七种护城河"
+title: "YC 用《7 Powers》讲 AI 创业的七种护城河（日文转述）"
 author: "國光宏尚 クリプトおじさん (Hiro Kunimitsu) (@hkunimitsu)"
 url: https://x.com/hkunimitsu/status/2125486807072805102
 source: X
@@ -7,10 +7,10 @@ published: 2026-11-25 07:08 UTC
 saved: 2026-11-27
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
+status: 已整理
 kind: 观点
 topic: AI 产品与创业
-roots: []
+roots: [helmer-2016-7-powers, data-flywheel]
 ---
 
 ## 原文
@@ -66,3 +66,9 @@ AI Market Fitで、これをステップごとに詳しく解説しました：
 
 ## 溯源
 
+- 核心主张：AI 创业早期不用管护城河，先比谁跑得快；有人要的产品做出来以后，再从七种护城河里挑一两种有意识地加深。
+- 源知识：
+  - [《7 Powers》七种力量](../roots/helmer-2016-7-powers.md) · 关系：直接源自 · 强弱：强。七种护城河就是 Hamilton Helmer 2016 年书里的七种力量，一一对应。YC《Lightcone》2025-10-03 那期节目的简介明说讲的是他的 Seven Powers 框架；这条日文帖和它翻译的英文帖都没提 Helmer，看起来像 YC 自己列的。YC 自己加的是第 0 条“速度”，节目里也说这条书里没有。
+  - [数据飞轮](../roots/data-flywheel.md) · 关系：换了说法 · 强弱：强。第 6 条写的“使用→数据→更好的评测和模型→更好的产品→更多使用”，就是数据飞轮，几乎一字不差。要留意：研究者认为这种循环不自动等于网络效应，优势通常更弱、更容易被追上。
+- 本质：这条新知识本质上是 Helmer《7 Powers》在 AI 创业上的应用。它是转述的转述：YC 节目（2025 年 10 月）→ Guillermo Flor 的英文总结（约 2025 年 12 月）→ 日文翻译，中间有走样，比如节目说的是“把准确率做到 99% 要多花 10 到 100 倍力气”，到帖子里成了“占 90% 工作量的那 10%”。
+- 整理于：2026-12-20（第 13 轮）

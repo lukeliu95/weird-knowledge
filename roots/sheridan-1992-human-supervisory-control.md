@@ -34,3 +34,4 @@ verified: true
 | [把推特运营交给 AI 62 天的结果](../clips/2026-10-18-weiyipei-ai-agent-runs-twitter-62-days.md) | 相近 | 弱（模型复核通过） |
 | [DeepSeek 工程师：手艺在过时](../clips/2026-10-18-maxforai-deepseek-kernel-engineer-essay.md) | 相近 | 弱（模型复核通过） |
 | [长任务 agent 到底做了什么：把它自作主张的关键决定连同证据摆给人看；监控模型找得到证据，却常看不懂后果，最好的也只对上一半左右](../clips/2026-10-22-sun-evidence-grounded-agent-oversight.md) | 相近 | 弱（模型复核通过） |
+| [宝玉转述 Anthropic 的 AI 原生开发流程：写代码变快后，瓶颈移到计划、评审测试和部署](../clips/2026-12-06-dotey-anthropic-ai-native-sdlc-playbook.md) | 相近 | 弱（模型复核通过） |

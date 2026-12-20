@@ -7,10 +7,10 @@ published: 2026-11-30 19:01 UTC
 saved: 2026-12-01
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
+status: 已整理
 kind: 观点
 topic: AI 产品与创业
-roots: []
+roots: [amodei-2026-pace-the-frontier-part-2, recursive-self-improvement, bank-embedded-examiners, anthropic-2023-responsible-scaling-policy, armstrong-2016-racing-to-the-precipice]
 ---
 
 ## 原文
@@ -50,3 +50,12 @@ https://t.co/ENRJYzuF3z
 
 ## 溯源
 
+- 核心主张：Anthropic 自愿推迟预训练、调人去做安全，同时 Dario 主张不能只靠公司自觉，要用法律管最前沿的公司：风险评估、强制审计、派驻评估员、限制完全递归自我改进、能力到线而安全没到线就叫停。
+- 源知识：
+  - [《我们必须控制前沿的节奏》第二部分（AI 立法五原则）](../roots/amodei-2026-pace-the-frontier-part-2.md) · 关系：直接源自 · 强弱：强。整条帖子是这篇文章的中文转述。至少 6 周、14 天、1.8 万多、60–90 天、五条原则都和原文对得上；但“伤敌 1000 自损 800”“9 家守规矩 1 家不守”是转述者加的，原文没有。
+  - [递归自我改进](../roots/recursive-self-improvement.md) · 关系：直接源自 · 强弱：强。第四条原则点名防“完全递归自我改进（RSI）”，用等待期当“控制棒”，原文用的就是 control rod 这个比方。
+  - [驻场银行检查员（监管人员常驻大银行）](../roots/bank-embedded-examiners.md) · 关系：直接源自 · 强弱：强。帖子写“银行式派驻监管”；原文第三条说，立法者设计派驻评估员时可以借鉴银行监管，第一部分也说银行业有监管人员和员工一起办公的先例。
+  - [负责任扩展政策（能力到线、安全没到线就暂停）](../roots/anthropic-2023-responsible-scaling-policy.md) · 关系：直接源自 · 强弱：弱（模型复核通过）。第五条“能力到了某个线、安全措施没跟上就不许训练或部署”，和 Anthropic 2023 年自愿政策的机制一样，区别是从公司自己承诺变成法律强制。帖子没提这份政策。
+  - [冲向悬崖的竞赛：AI 开发竞赛的博弈模型](../roots/armstrong-2016-racing-to-the-precipice.md) · 关系：相近 · 强弱：弱（模型复核通过）。帖子说不能靠巨头自觉、一家不守规矩全社会买单。这篇论文用博弈模型讲过同一件事：谁都想抢第一，就会省掉安全；参赛的队越多越危险。原文没引用它。
+- 本质：这条新知识本质上是“竞赛会让大家都省掉安全”这个博弈问题在前沿 AI 行业的应用，解法是把公司自愿的安全门槛改成法律强制，再借用银行派驻检查员的办法去核实
+- 整理于：2026-12-20（第 13 轮）

@@ -27,3 +27,4 @@ verified: true
 | 新知识 | 关系 | 强弱 |
 |---|---|---|
 | [AI 应用及格线与文艺行业首当其冲](../clips/2026-10-18-dotey-ai-passing-line-creative-industry.md) | 相近 | 强 |
+| [Alexandr Wang 推断：黎曼猜想被证明后，智力不再是瓶颈，超级智能正在到来](../clips/2026-11-23-alexandr-wang-superintelligence-is-arriving.md) | 挑战 | 弱（模型复核通过） |

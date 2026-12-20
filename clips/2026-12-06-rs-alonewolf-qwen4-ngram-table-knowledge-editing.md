@@ -1,5 +1,5 @@
 ---
-title: "改 Qwen4 内部的 n-gram 表来写入新知识：想起率 100%，删除只要 0.25 毫秒"
+title: "改 Qwen4 的 n-gram 表来写入新知识：只改表能想起 92%，连后 4 层一起改才到 100%（发布方自测）"
 author: "rS_ローカルLLM×投資 (@rS_alonewolf)"
 url: https://x.com/rS_alonewolf/status/2129228550595387707
 source: X
@@ -7,10 +7,10 @@ published: 2026-12-05 14:57 UTC
 saved: 2026-12-06
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
+status: 已整理
 kind: 观点
 topic: 模型与本地部署
-roots: []
+roots: [cheng-2026-engram-conditional-memory, cai-2026-engramedit, meng-2022-memit]
 ---
 
 ## 原文
@@ -36,3 +36,10 @@ https://t.co/612v4EnTq7
 
 ## 溯源
 
+- 核心主张：要让大模型记住或忘掉具体知识，改它内部按词组查的 n-gram 表，可能比改通用权重更省、更不伤原有能力，删除也快得多（数字是发布方自测，用的是 512 条虚构企业条目）
+- 源知识：
+  - [Engram：条件记忆（按词组查表取知识）](../roots/cheng-2026-engram-conditional-memory.md) · 关系：直接源自 · 强弱：弱（模型复核通过）。被改的这张表就是 Engram 这类“条件记忆”：按相邻两三个词直接查表取向量。Qwen 的架构论文（arXiv 2608.30320）第 2.3 节讲 n-gram 嵌入时引了它；推文和模型卡没有提
+  - [EngramEdit：改条件记忆来更新知识](../roots/cai-2026-engramedit.md) · 关系：相近 · 强弱：弱（模型复核通过）。同一个主张早两个月就有论文：只改 n-gram 记忆、不动主干来更新知识（LongCat-Flash-Lite 上测的）。推文和模型卡没有引用，两边做法不完全一样：这次的 100% 还改了第 36～39 层
+  - [MEMIT：一次改写模型里的几千条记忆](../roots/meng-2022-memit.md) · 关系：相近 · 强弱：弱（模型复核通过）。一次往模型里直接写进成百上千条事实，是 MEMIT 这一支“知识编辑”的老问题；区别是 MEMIT 改中间层的前馈权重，这里主要改查找表
+- 本质：这条新知识本质上是“知识编辑”在带 n-gram 查找表的新架构上的应用：知识存在能单独定位的地方，改和删就便宜、少误伤
+- 整理于：2026-12-20（第 13 轮）

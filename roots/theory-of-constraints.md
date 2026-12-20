@@ -38,3 +38,4 @@ verified: true
 | [客户端开发的选型：原生、多端与借力](../clips/2026-10-29-hitw93-client-dev-native-vs-cross-platform.md) | 相近 | 弱（模型复核通过） |
 | [工具目录、工具搜索、PTC 要逐个瓶颈地改、每步都测](../clips/2026-10-29-ronny-minimax-tool-search-bottleneck-by-bottleneck.md) | 相近 | 弱（模型复核通过） |
 | [Steve Yegge 的 50 个 agent 软件工厂和几条预测](../clips/2026-11-18-theturingpost-steve-yegge-agent-software-factory.md) | 相近 | 弱（模型复核通过） |
+| [宝玉转述 Anthropic 的 AI 原生开发流程：写代码变快后，瓶颈移到计划、评审测试和部署](../clips/2026-12-06-dotey-anthropic-ai-native-sdlc-playbook.md) | 相近 | 弱（模型复核通过） |

@@ -1,11 +1,11 @@
 # 我的思考框架
 
-> 最近一次整理：2026-11-23（第 12 轮）· 新知识 2112 条（已整理 396、待整理 1、已归档 1715），另有补课找来、还没认可的 36 条 · 源知识 1098 个（待整理的 1 条是本轮开始后新存的；ClaudeMom 一条按 Luke 的决定撤出公开库）
-> 规则见 [AGENTS.md](AGENTS.md)。标"草稿"的是模型提炼的，Luke 确认后才改成"已确认"。本轮记录：[docs/reviews/2026-11-23-round-12.md](docs/reviews/2026-11-23-round-12.md)
+> 最近一次整理：2026-12-20（第 13 轮）· 新知识 2224 条（已整理 421、待整理 0、已归档 1803），另有补课找来、还没认可的 36 条 · 源知识 1167 个
+> 规则见 [AGENTS.md](AGENTS.md)。标"草稿"的是模型提炼的，Luke 确认后才改成"已确认"。本轮记录：[docs/reviews/2026-12-20-round-13.md](docs/reviews/2026-12-20-round-13.md)
 
 ## 一、我的原则
 
-第 1 轮从 65 条里提炼出 7 条。第 2 轮又溯源了 151 条：7 条都补上了新证据，另外新增 4 条（原则 8～11）。2026-10-18 Luke 全部确认，其中原则 2、6、8 按建议改了说法。第 3 轮溯源了 7 条：原则 1、2、5、7、8、10、11 补了新证据，另外新增 1 条（原则 12），Luke 当天确认。第 4 轮溯源了 25 条：原则 1、2、3、4、6、7、8、10、11、12 补了新证据，另外新增 1 条（原则 13），Luke 当天确认。第 6 轮溯源了 21 条：原则 1、2、4、6、10、11、12、13 补了新证据，没有新增原则。第 7 轮溯源了 1 条：原则 7、10 补了新证据。第 8 轮溯源了 21 条：原则 1、2、6、10、11、12、13 补了新证据，没有新增原则。第 9 轮溯源 18 条、归档 48 条；补充已有原则的证据和适用边界，没有新增或改写已确认原则。第 10 轮按指定范围溯源 11 条、归档 23 条；当时另外新增的 2 条留到下轮。第 11 轮核查 7 条观点、归档 12 条；其中歌剧案例未建立理论关联，保留待查，19条指定内容均已处理。第 12 轮溯源 27 条、归档 48 条：给原则 1、2、4、6、9、10、11、12 补了证据或边界，没有新增或改写已确认原则。
+第 1 轮从 65 条里提炼出 7 条。第 2 轮又溯源了 151 条：7 条都补上了新证据，另外新增 4 条（原则 8～11）。2026-10-18 Luke 全部确认，其中原则 2、6、8 按建议改了说法。第 3 轮溯源了 7 条：原则 1、2、5、7、8、10、11 补了新证据，另外新增 1 条（原则 12），Luke 当天确认。第 4 轮溯源了 25 条：原则 1、2、3、4、6、7、8、10、11、12 补了新证据，另外新增 1 条（原则 13），Luke 当天确认。第 6 轮溯源了 21 条：原则 1、2、4、6、10、11、12、13 补了新证据，没有新增原则。第 7 轮溯源了 1 条：原则 7、10 补了新证据。第 8 轮溯源了 21 条：原则 1、2、6、10、11、12、13 补了新证据，没有新增原则。第 9 轮溯源 18 条、归档 48 条；补充已有原则的证据和适用边界，没有新增或改写已确认原则。第 10 轮按指定范围溯源 11 条、归档 23 条；当时另外新增的 2 条留到下轮。第 11 轮核查 7 条观点、归档 12 条；其中歌剧案例未建立理论关联，保留待查，19条指定内容均已处理。第 12 轮溯源 27 条、归档 48 条：给原则 1、2、4、6、9、10、11、12 补了证据或边界，没有新增或改写已确认原则。第 13 轮溯源 25 条、归档 88 条：给原则 1、2、3、6、8、10、11、12、13 补了证据或边界，没有新增或改写已确认原则。
 
 ### 原则 1：质量靠闭环：回路越短、越能自动判对错，进步越快
 
@@ -28,6 +28,7 @@
 - 第 10 轮证据：[权重空间编程](clips/2026-11-03-rikiyatakehi-weight-space-programming.md)说明少量修改仍须在具体任务上验收；六倍提升有原模型推理循环等条件，不能把局部成功看成通用能力已涨六倍。
 - 第 11 轮证据：[Magpie 三循环](clips/2026-11-10-xulijian1994-magpie-three-loops-auto-dev-workflow.md)把用户反馈、真实环境验收与复盘接在一起；当前仓库也记录返修和漏测，存在闭环不等于每次闭环都有效。
 - 第 12 轮证据：[Google SIM 论文](clips/2026-11-19-akshay-pachaar-google-rsi-harness-model-transfer.md)：harness 换模型、换题库时，把每处改动的目的、事先预测和实测结果一起交接，继续优化更有效；只带代码，接手的优化器会重复失败过的实验、删掉看不懂的修复。[作者的私有测试集](clips/2026-11-18-simonhoiberg-private-benchmark-fine-tuned-qwen.md)是同一思路的另一面：用模型没见过的真实工作题判对错，但作者没公开题数和指标。
+- 第 13 轮证据：[MiniMax Code 的效率报告](clips/2026-12-10-ronny-minimax-minimax-harness-efficiency-math-model.md)把效率写成“验收通过的活 ÷ 消耗的资源”，没通过的活不算产出、成本照算，质量明显变差就不算优化（厂商自测，只跑一遍）。[进化策略微调大模型](clips/2026-11-27-crazyshyyt-evolution-strategies-beat-rl-finetune.md)那篇论文顺带看到：只奖励“答得短”，强化学习会吐出又短又没意义的符号。验收标准写不对，回路越快错得越快。
 
 ### 原则 2：能力还在快速变强时，给目标、工具和边界，不写死步骤；脚手架按需加、定期删；要长期保持一致、出错代价大的部分照样写死
 
@@ -49,6 +50,7 @@
 - 第 9 轮证据：[Ball 工作法的转述](clips/2026-10-29-yulin807-thorsten-ball-how-i-work-with-agents.md)强调目标和证据；[Stripe 案例](clips/2026-10-31-undefinedki-stripe-agent-factory-prompt-per-step.md)把可预测编排交给代码。两者分别适合开放判断和稳定重复任务。
 - 第 10 轮证据：[TypeSafe 的判定与决策分工](clips/2026-11-07-allietheicon-dont-call-jev-a-decision-model.md)把模型给出的信号和应用执行的策略分开；[CLM](clips/2026-11-06-dailydoseofds-contrastive-language-model-decision-as-retrieval.md)只在给定候选集合内做比较，不能自动替代开放任务的目标和政策。
 - 第 12 轮证据：[Manus 张涛北大分享](clips/2026-11-19-whereisvivien-manus-zhang-tao-pku-ai-product-talk.md)：首席科学家的“Less structure, more intelligence”，少写死步骤，换上更强的模型产品就直接变好（换 Claude 3.7 时原本没解决的题通了两到三成，是张涛自述）。反方向的是[据称泄露的 Claude Code 提示词](clips/2026-11-18-tynric-carter-claude-code-system-prompt-leak.md)：发帖人说 agent 的规矩一大半是人写的，和苦涩的教训、AGENTS.md 实测相反，记为挑战。
+- 第 13 轮证据：[Claude Code 团队的新版最佳实践](clips/2026-12-20-ronny-minimax-rethinking-claude-code-best-practices.md)：模型能连跑几小时以后，重点从写提示词移到搭环境。能反悔的交给模型判断；不能反悔的、必须做的检查，写成不靠模型判断的硬规则（禁止规则、钩子、CI）。这是产品方的经验建议，没有整套做法的对照实验。
 
 ### 原则 3：一种能力变得人人可得，价值就转到和它互补、仍然稀缺的东西上
 
@@ -63,6 +65,7 @@
 - 第 4 轮的新线索：IDEATECH 的 105 人调查说，买方把一般信息交给生成式 AI，让他们决定找谁询问的，是肯公开缺点、风险、真实价格的诚实（厂商调查，卖的正是调查型内容营销）。这一块单独写成了原则 13。Brian Lovin 和 willwangtf 是同一件事的两面：模型被做成大路货（上游补贴 token 抢用户，像 2014 年腾讯、阿里补贴打车），握在自己手里的个人上下文、自己训的小模型才是资产。
 - 没想清楚的问题：AI 让什么变便宜了，对 GBase 的客户来说，现在稀缺的是什么？
 - 第 9 轮证据：[Tw93 客户端选型](clips/2026-10-29-hitw93-client-dev-native-vs-cross-platform.md)认为多写一套原生代码变便宜后，真实体验和验证仍需投入。这是个人工程经验，不证明原生在所有场景都更优。
+- 第 13 轮证据：[YC 讲 AI 创业的七种护城河](clips/2026-11-27-hkunimitsu-yc-ai-startup-moats-top-7.md)，框架来自 Helmer《7 Powers》：产品还没人要时先比速度，有人要了再挑一两种别人抄不走的东西加深。[审美没法考核](clips/2026-12-13-hq4ai-midjourney-aesthetics-cannot-be-measured.md)：准确性好量、能考核，大家都去卷；审美量不准，就少有公司真的投入（作者个人看法，没给数据）。
 
 ### 原则 4：说不清的知识只能去现场取，取回来要沉淀成可复用的东西
 
@@ -110,6 +113,7 @@
 - 第 9 轮证据：[Manus 组织改造转述](clips/2026-10-29-dotey-manus-ai-native-org-transformation.md)、[Ronny 逐瓶颈改工具链](clips/2026-10-29-ronny-minimax-tool-search-bottleneck-by-bottleneck.md)和[客户端选型](clips/2026-10-29-hitw93-client-dev-native-vs-cross-platform.md)都指向瓶颈迁移；这三处与约束理论的相近关系已通过第二模型复核。
 - 第 10 轮证据：[奇点文章的来源核查](clips/2026-11-07-milesdeutscher-singularity-five-year-forecast.md)区分研发执行与研究目标选择：在挑出人类走弯路节点上的成绩，不能当成一般研究判断能力，瓶颈是否迁移还要按真实任务测量。
 - 第 12 轮证据：[Yegge 的 50 个 agent 软件工厂](clips/2026-11-18-theturingpost-steve-yegge-agent-software-factory.md)：agent 部署得越多越需要人。agent 变便宜后，和它搭配的人成了瓶颈（约束理论、互补品；不是杰文斯悖论，杰文斯说的是变便宜的资源自己被用得更多）。
+- 第 13 轮证据：[Anthropic 的 AI 原生开发流程](clips/2026-12-06-dotey-anthropic-ai-native-sdlc-playbook.md)两篇原文点名：写代码变快后，瓶颈移到计划、评审测试和部署；Anthropic 自己说约 80% 合并的代码由 Claude 写，测试环节很快成了最难受的一环（公司自报）。[MiniMax Code 的效率报告](clips/2026-12-10-ronny-minimax-minimax-harness-efficiency-math-model.md)用阿姆达尔定律给“省注意力”算了上限：切换任务的时间全省掉，提升也有封顶。
 
 ### 原则 7：先保证不出局：不拿输不起的去换用不上的，把关键依赖分散开
 
@@ -139,6 +143,7 @@
 - 第 4 轮新增：[人和 AI 比设计游戏：AI 自己设计的卖得更贵，标明"人做的"也不加价](clips/2026-10-20-conlon-human-ai-competition-experiment.md)、[AI 个性化的大规模随机实验：人和 AI 的人格搭配会影响广告质量和点击率（PNAS）](clips/2026-10-20-sinan-aral-ai-personalization-pnas.md)、[拿 240 个真实外包项目考 AI agent：最好的也只做成 2.5%](clips/2026-10-20-mazeika-remote-labor-index.md)（共 10 条）；新源知识 [手工效应](roots/fuchs-2015-handmade-effect.md)、[人格搭配改善人机协作（PNAS 广告实验）](roots/ju-2026-personality-pairing.md)
 - 第 4 轮的新矛盾：Conlon 的实验（真钱激励）里，AI 自己设计的小游戏比专业人士指挥 AI 做的卖得更贵，人事先以为自己会赢，标明“人做的”也不加价。“人保留品味和判断”在这个实验里没得到支持（和《预测机器》、手工效应对着干，强）。不过实验是几分钟、几十美分的小产品。RLI 站在另一边：整单交付 AI 只做成 2.5%。可能的分界（推断）：小而完整、马上能被市场打分的东西，AI 已经不输人；链条长、要客户验收的整单，还离不开会判断的人。
 - 没想清楚的问题：哈萨比斯那句“懂 AI 的一个人胜过团队”查不到出处，最接近的证据只是“一个人用 AI 追平两人团队”。说法比证据强得多。
+- 第 13 轮证据：[AI 转型的想象和现实](clips/2026-12-10-dotey-ai-transformation-expectation-vs-reality.md)是讽刺漫画，只有“入门岗先变少”这一格有数据支持：美国 22～25 岁、在受 AI 影响大的职业里的人，就业比该有的水平低约 19%（截至 2026 年 6 月），有经验的人没有类似差距。主要是少招人，不是裁人；研究者说这是描述，不是证明 AI 造成的。
 
 ### 原则 9：红利和信息差都会被挤平：越早进越便宜，要按时间点重估
 
@@ -170,6 +175,7 @@
 - 第 10 轮证据：[衰老与癌症同病说法](clips/2026-11-04-jasonwilliamsmd-aging-and-cancer-same-disease.md)把共享机制、细胞及小鼠实验外推到了人体；[SenoMune](clips/2026-11-04-superpower-senolytic-peptide-first-human-dose.md)需分清首次给药和人体安全有效；[Ilya 访谈](clips/2026-11-06-bottegamd-sutskever-humans-no-longer-participants.md)需分清原话和转述者添加的处方。
 - 第 11 轮证据：[两篇物理预印本](clips/2026-11-11-bettercallmedhi-claude-theoretical-physics-black-holes-bootstrap.md)只支持各自限定的理论结果；[2027预测图](clips/2026-11-11-dr-singularity-intelligence-explosion-2027-trajectory.md)混合实测、估算和情景，不能把整条曲线读成实测事实。
 - 第 12 轮证据：27 条里 15 条改了标题。[黎曼猜想“MIT 确认、没人看得懂”](clips/2026-11-23-rachelrifx-riemann-proof-verified-nobody-understands.md)：没有 MIT 的机构声明，是 Lean 社区背书加一位 MIT 数学家的个人核验页；[达利欧和沈南鹏对谈](clips/2026-11-19-lesliedqbb-dalio-shen-old-order-diversify.md)是 2022 年的旧视频，帖子里“AI 资本泡沫”等两点文字稿里没有；[GSI 的 250 项突破](clips/2026-11-23-gntalktalk-gsi-harness-250-breakthroughs.md)比 GSI 自己的研究页说得更满。
+- 第 13 轮证据：25 条里 13 条改了标题。[销售心理学七页图](clips/2026-12-20-april-wangtong-how-to-sell-without-sounding-salesy.md)引的 10 项研究数字大多抄对了，结论却常走样：“损失痛两倍”不在它引的 1979 年论文里；酒店毛巾的两场实验被画进一张图；牛肉实验“尝过以后仍更好吃”和原文对不上。[托名孙宇晨的长图](clips/2026-11-30-jackklqu-sun-yuchen-dont-be-a-high-end-workhorse.md)没查到本人说过；[“彻底解决 JEPA”](clips/2026-12-15-maxforai-jepa-claim-18m-robot-zero-shot.md)能对上的论文里，真机只成了 60%。**新的一层：就算抄对了原论文，也要再查后来有没有重做出来**（果酱实验合并 50 个后平均接近零）。
 
 ### 原则 11：上下文是稀缺资源：常驻只放索引，细节按需加载，子任务各带干净的上下文
 
@@ -189,6 +195,7 @@
 - 第 9 轮证据：[Raw-RAG](clips/2026-10-29-akshay-pachaar-raw-rag-beats-agent-memory.md)在四个离线对话记忆基准里展示原始记录检索的强对照；不因此取消按需检索，也不能推出所有记忆任务都应只存原文。
 - 第 10 轮证据：[Anthropic 记忆工程](clips/2026-11-08-dotey-anthropic-agent-memory-dreaming.md)强调读写时机、离线整理和纠错；厂商任务样本及单次游戏运行只说明这些设置中的现象，不代表所有场景都该采用同一种记忆结构。
 - 第 12 轮证据：[Anthropic 常驻 agent 指南](clips/2026-11-18-tekonburns-anthropic-always-on-agents-guide.md)：agent 大部分时间在睡，被事件唤醒后短跑一次、存好状态再睡；记忆只存查不回来的东西，醒来先读小索引，定期“做梦”清掉过期的。用户指令则每次全量加载（转述说成只读索引，说错了）。
+- 第 13 轮证据：[Anthropic Knowledge Wiki](clips/2026-11-30-aibuilderclub-anthropic-knowledge-wiki-cheap-model-answers.md)：会被反复问、又不常变的资料，先花一次钱读成带出处的知识库，再让小模型只读知识库，单次成本约 1/15（自测，8 份文件 21 道题；另要约 19 美元建库费，约 240 问回本）。反方向的边界：[20 万 token 以内可以不用 RAG](clips/2026-11-23-nasuvit-z-nasuvit-z-skip-rag-full-context-prompt-caching.md)是 Anthropic 2024 年的建议，资料少时全文放进去更省事，但“放得下”不等于“用得好”。
 
 ### 原则 12：放权按后果分级、靠证据升级：碰钱、对外、删除、难撤销的留给人；其余先只起草，记录好了再一级级放宽，一次意外就收回
 
@@ -208,6 +215,8 @@
 - 第 10 轮证据：[Ilya 对人只收代办报告的担忧](clips/2026-11-06-bottegamd-sutskever-humans-no-longer-participants.md)提出实际参与的问题；[TypeSafe](clips/2026-11-07-allietheicon-dont-call-jev-a-decision-model.md)把应用决策责任留在业务策略层。前者是未来设想，后者是厂商方法阐述，不把二者写成已验证的通用可靠性保证。
 - 第 11 轮证据：[校园账户权限公告](clips/2026-11-09-ithome-google-gemini-teen-suicide-lawsuit.md)提出默认关闭、管理员明确开通，和失效安全默认相近；宣布策略、实际实施与降低危害仍需分别验证。
 - 第 12 轮证据：[Notion《A New Shape for Work》](clips/2026-11-23-aiguide-notion-playbook-teams-with-ai.md)建议新 agent 先“影子运行”：只起草不发送，信任了再放开；[常驻 agent 指南](clips/2026-11-18-dotey-always-on-agent-five-parts.md)也让要紧的事等人拍板，开始时让它安静一点。
+- 第 13 轮证据：[Claude Code 团队的新版最佳实践](clips/2026-12-20-ronny-minimax-rethinking-claude-code-best-practices.md)给了一条好用的分界线：错了能不能反悔。它引的厂商研究里，人守在旁边批准，只拦下约 14% 故意放进去的危险命令，自动模式拦下 89%：人点“同意”点多了，把关会变成摆设。[工单系统给智能体用](clips/2026-12-07-hwchase17-hwchase17-ticketing-systems-for-agent-engineering.md)：要人批准的事开一张单，人有空再批，不用守着（没有测试数据）。[Dario 的 AI 立法五原则](clips/2026-12-01-darioamodei-pace-the-frontier-part-two.md)主张同一件事：公司自觉不够，要有外部的人进去查。
+- 第 13 轮边界：[Neel Nanda 离职警告](clips/2026-12-20-maxforai-neel-nanda-leaves-deepmind-cot-monitoring-warning.md)：现在能发现模型耍心眼，主要靠读它写出来的思考过程，他个人估计再过几个月到一年就不可靠了（报告本身说目前仍有效）。放权靠证据，前提是证据看得见、看得懂。
 
 ### 原则 13：买方先自己查、后找销售。一般信息被 AI 做便宜后，能让买方开口的是 AI 给不了的一手信息（缺点、风险、真实价格、不适合谁）。联系要踩在买方要买的时间点上，次数要少，走对方愿意的渠道；买方要的硬信息（服务保证、安全、解约条件、真实价格、实绩）先公开出来
 
@@ -223,6 +232,7 @@
 - 第 6 轮新增：[厂商调查：B2B 采购者用生成式 AI 选供应商](clips/2026-10-22-probel-btob-buyers-ai-vendor-selection-survey.md)：66.4% 用生成式 AI 选供应商。厂商调查（这家卖“让 AI 推荐你”的服务，149 人网络调查），“98% 会考虑不知名公司”来自带条件的问法，要打折看
 - 第 8 轮新增：[ナイル调查](clips/2026-10-25-nile-btob-vendor-selection-ai-search-survey.md)：厂商调查（ナイル卖 SEO 和 LLMO 咨询，329 人网络调查）：选 B2B 服务时用 AI 搜索收集信息的人 64.1%，比用搜索引擎的 55.0% 多，最大的不满是“总推荐那几家”。和政府白书的 38.0% 问法不同，不能直接比
 - 没想清楚的问题：你的冷邮件和表单营销里，主动写出“不适合谁”“真实价格”，回信率会不会变？可以拿一封邮件做两版对照（推断，待验证）。
+- 第 13 轮边界：[销售心理学七页图](clips/2026-12-20-april-wangtong-how-to-sell-without-sounding-salesy.md)里的话术，拿来写获客文案前要分开看。站得住一些的：先给参照价（锚定）、先付出再开口。不能当定律的：“损失说法一定比收益说法强”（合并 165 个结果，总体没有优势）、“选项越少越好买”、“和你一样的人也在用”（毛巾实验证明的是处境相同，不是身份相同）。空理由只对小请求管用，约会议要给真理由。这些都没在日本 B2B 里测过，要用自己的回信数据验证（推断）。
 
 ## 二、知识底座
 
@@ -230,21 +240,23 @@
 
 | 排名 | 源知识 | 被几条新知识指向（直接 / 连同间接） | 更底层的源头 |
 |---|---|---|---|
-| 1 | [反馈](roots/feedback.md) | 4 / 128 | 已到基础层 |
-| 2 | [控制论](roots/cybernetics.md) | 4 / 95 | 已到基础层 |
-| 3 | [有限理性](roots/bounded-rationality.md) | 0 / 78 | 已到基础层 |
-| 4 | [自然选择](roots/natural-selection.md) | 0 / 76 | 已到基础层 |
-| 5 | [比较优势](roots/comparative-advantage.md) | 2 / 63 | 已到基础层 |
-| 6 | [控制理论](roots/control-theory.md) | 0 / 58 | [反馈](roots/feedback.md) |
-| 7 | [分工](roots/division-of-labour.md) | 8 / 55 | [比较优势](roots/comparative-advantage.md) |
+| 1 | [反馈](roots/feedback.md) | 4 / 133 | 已到基础层 |
+| 2 | [控制论](roots/cybernetics.md) | 4 / 102 | 已到基础层 |
+| 3 | [有限理性](roots/bounded-rationality.md) | 0 / 82 | 已到基础层 |
+| 4 | [自然选择](roots/natural-selection.md) | 0 / 78 | 已到基础层 |
+| 5 | [比较优势](roots/comparative-advantage.md) | 2 / 65 | 已到基础层 |
+| 6 | [控制理论](roots/control-theory.md) | 0 / 61 | [反馈](roots/feedback.md) |
+| 7 | [分工](roots/division-of-labour.md) | 8 / 56 | [比较优势](roots/comparative-advantage.md) |
 | 8 | [学习曲线](roots/learning-curve.md) | 0 / 52 | 已到基础层 |
 | 9 | [经验曲线效应](roots/experience-curve-effect.md) | 2 / 51 | [学习曲线](roots/learning-curve.md) |
 | 10 | [摩尔定律](roots/moores-law.md) | 2 / 48 | [经验曲线效应](roots/experience-curve-effect.md) |
 | 11 | [苦涩的教训](roots/bitter-lesson.md) | 19 / 47 | [摩尔定律](roots/moores-law.md) |
 | 12 | [智能体](roots/intelligent-agent.md) | 4 / 46 | [反馈](roots/feedback.md) |
-| 13 | [构建高效的智能体](roots/anthropic-2024-building-effective-agents.md) | 21 / 41 | [智能体](roots/intelligent-agent.md)、[分工](roots/division-of-labour.md) |
-| 14 | [效果律](roots/law-of-effect.md) | 1 / 39 | [自然选择](roots/natural-selection.md) |
-| 15 | [信息不对称](roots/information-asymmetry.md) | 9 / 38 | 已到基础层 |
+| 13 | [信息不对称](roots/information-asymmetry.md) | 9 / 42 | 已到基础层 |
+| 14 | [构建高效的智能体](roots/anthropic-2024-building-effective-agents.md) | 21 / 41 | [智能体](roots/intelligent-agent.md)、[分工](roots/division-of-labour.md) |
+| 15 | [工作记忆](roots/working-memory.md) | 0 / 41 | [有限理性](roots/bounded-rationality.md) |
+
+第 13 轮（2026-12-20）：反馈 128→133，控制论 95→102，有限理性 78→82，自然选择 76→78，比较优势 63→65；工作记忆进了前 15，效果律掉出去。递归自我改进直接被指向 11→14，三条都和 Anthropic 放慢研发、黎曼猜想之后的讨论有关。这里只是库内关联数，不代表理论准确率。
 
 第 12 轮（2026-11-23）：反馈 118→128，控制论 90→95，有限理性 73→78，自然选择 72→76，比较优势 58→63；学习曲线 42→52，升到第 8。苦涩的教训直接被指向 14→19：Manus 两条、大块算力假说一条是相近，Claude Code 提示词和 GSI 两条是挑战。这里只是库内关联数，不代表理论准确率。
 
@@ -262,7 +274,7 @@
 
 和第 3 轮比（含 2026-10-19 认可补课第 1 题后的重排）：反馈从 68 条涨到 80 条，自然选择从 45 条涨到 54 条、升到第 3。涨的全来自这一轮：25 条里有 12 条顺着更底层的源头追到反馈，9 条追到自然选择，主要是 agent 自我改进（Harness²、Designer-RSI、JitMem）、用户模拟（MIMESIS 等）和算法合谋这几条。控制理论从第 12 名升到第 7 名；效果律回到前 15，完全竞争掉了出去。
 
-直接被指向最多的：构建高效的智能体（21）、苦涩的教训（19）、约束理论（12）、递归自我改进（11）、AI 智能体的上下文工程（10）、信息不对称（9）、Claude Code 最佳实践（给 Claude 一个验证自己工作的办法）（8）、分工（8）。
+直接被指向最多的：构建高效的智能体（21）、苦涩的教训（19）、递归自我改进（14）、约束理论（13）、AI 智能体的上下文工程（10）、Claude Code 最佳实践（给 Claude 一个验证自己工作的办法）（9）、信息不对称（9）、自动化的类型与等级模型（9）。
 
 ## 三、待查
 
@@ -278,6 +290,8 @@
 | [人和 AI 比设计游戏：AI 自己设计的卖得更贵，标明"人做的"也不加价](clips/2026-10-20-conlon-human-ai-competition-experiment.md) | [《预测机器：人工智能的简单经济学》](roots/agrawal-2018-prediction-machines.md) | 强 |
 | [马斯克：未来的发现全是工程（“最稀缺的是验证”是转述者加的）](clips/2026-10-20-financeyf5-musk-future-discovery-is-engineering.md) | [多者异也（多即不同）](roots/anderson-1972-more-is-different.md) | 弱（模型复核通过） |
 | [微软 Agensh：不设管家，最多 1024 个 agent 靠共享工作区和团队 Wiki 自协作，规模变大后自发长出评审和整合者](clips/2026-10-22-aigclink-agensh-decentralized-1024-agents.md) | [Anthropic 多智能体研究系统](roots/anthropic-2025-multi-agent-research-system.md) | 强 |
+| [Alexandr Wang 推断：黎曼猜想被证明后，智力不再是瓶颈，超级智能正在到来](clips/2026-11-23-alexandr-wang-superintelligence-is-arriving.md) | [AI如何参与自身研发：进展、判断缺口与递归自改进边界](roots/anthropic-2026-when-ai-builds-itself.md) | 弱（模型复核通过） |
+| [一种看法：没有真正的随机，数据和算力够了什么都能预测](clips/2026-12-20-rishilectual-nothing-is-truly-random-claim.md) | [贝尔定理（贝尔不等式）](roots/bells-theorem.md) | 弱（模型复核通过） |
 | [Tripo Eden：先建地图再渲染](clips/2026-10-18-svpino-tripo-eden-world-model-map.md) | [苦涩的教训](roots/bitter-lesson.md) | 弱（模型复核通过） |
 | [Pliny 公开据称的 Claude Code 完整提示词，发帖人借此称 agent 的规矩是人写的](clips/2026-11-18-tynric-carter-claude-code-system-prompt-leak.md) | [苦涩的教训](roots/bitter-lesson.md) | 弱（模型复核通过） |
 | [两人实验室 GSI 自称 250 多项科研突破，多数未经外部核验](clips/2026-11-23-gntalktalk-gsi-harness-250-breakthroughs.md) | [苦涩的教训](roots/bitter-lesson.md) | 弱（模型复核通过） |
@@ -313,11 +327,14 @@
 | [唐杰谈缩放定律：不只是堆参数](clips/2026-10-18-jietang-scaling-law-beyond-parameters.md) | [神经语言模型的缩放定律](roots/kaplan-2020-scaling-laws.md) | 强 |
 | [Samuel 的跳棋程序：机器靠自己对弈学习，下得比写它的人还好](clips/2026-10-18-samuel-machine-learning-checkers.md) | [洛夫莱斯夫人的异议（机器不能原创）](roots/lady-lovelaces-objection.md) | 弱（模型复核通过） |
 | [agent 的外壳代码按"类继承"分家：按任务的共同毛病长出一族专用外壳，先跑一遍通用版看出毛病再挑；比只练一个全局外壳分数高、搜索快](clips/2026-10-25-li-object-oriented-harness.md) | [Meta-Harness：端到端优化模型的运行框架](roots/lee-2026-meta-harness.md) | 强 |
+| [Anthropic 2024 年的建议：资料在 20 万 token 以内，可以不用 RAG，全文放进提示词加缓存](clips/2026-11-23-nasuvit-z-nasuvit-z-skip-rag-full-context-prompt-caching.md) | [迷失在中间：语言模型如何使用长上下文](roots/liu-2024-lost-in-the-middle.md) | 弱（模型复核通过） |
 | [作者将衰老与癌症等同：所引小鼠和细胞研究不支持人体逆龄治癌结论](clips/2026-11-04-jasonwilliamsmd-aging-and-cancer-same-disease.md) | [衰老与癌症：共同特征、拮抗与情境依赖](roots/lopez-otin-2023-meta-hallmarks-aging-cancer.md) | 弱（模型复核通过） |
+| [一种看法：没有真正的随机，数据和算力够了什么都能预测](clips/2026-12-20-rishilectual-nothing-is-truly-random-claim.md) | [确定性的非周期流（混沌，蝴蝶效应的源头）](roots/lorenz-1963-deterministic-nonperiodic-flow.md) | 弱（模型复核通过） |
 | [日语学习的素读法与家庭使用整理](clips/2026-10-18-interjc-sodoku-japanese-learning.md) | [产出效应（出声读出来的词记得更牢）](roots/macleod-2010-production-effect.md) | 弱（模型复核通过） |
 | [ChatGPTMac版提示词触发共享屏幕](clips/2026-10-18-dotey-chatgpt-mac-screen-share-prompt.md) | [提示科学报告 3：威胁或给小费对大模型有没有用](roots/meincke-2025-threaten-or-tip.md) | 弱（模型复核通过） |
 | [Terminal-RSI：命令行 agent 拿自己验证过的成功经验反复训练自己，一轮比一轮强](clips/2026-10-18-yang-terminal-rsi-recursive-self-improving-agents.md) | [模型崩溃](roots/model-collapse.md) | 弱（模型复核通过） |
 | [买两台 DGX 出租视频算力的生意](clips/2026-10-18-boxmrchen-dgx-video-compute-rental.md) | [摩尔定律](roots/moores-law.md) | 弱（模型复核通过） |
+| [Alexandr Wang 推断：黎曼猜想被证明后，智力不再是瓶颈，超级智能正在到来](clips/2026-11-23-alexandr-wang-superintelligence-is-arriving.md) | [莫拉维克悖论](roots/moravecs-paradox.md) | 弱（模型复核通过） |
 | [LeCun：下个万亿AI公司不靠LLM](clips/2026-10-18-phosphenq-lecun-lecture-beyond-llms.md) | [神经网络规模定律](roots/neural-scaling-law.md) | 强 |
 | [日本大额 B2B 采购：九成选型用生成式 AI，84.7% 至少对一家候选厂商没填表就做了调查](clips/2026-10-20-ideatech-btob-buyer-genai-purchasing-survey.md) | [线上销售线索的短命（线索响应速度研究）](roots/oldroyd-2011-short-life-online-sales-leads.md) | 弱（模型复核通过） |
 | [会写代码才玩得好 vibe coding](clips/2026-10-18-aryanlabde-vibe-coding-needs-coding-skill.md) | [AI 对开发者生产率的影响：GitHub Copilot 对照实验](roots/peng-2023-copilot-developer-productivity.md) | 弱（模型复核通过） |
@@ -328,6 +345,7 @@
 | [Gartner 新 B2B 购买旅程：买方只花 17% 的时间见供应商](clips/2026-10-18-gartner-new-b2b-buying-journey.md) | [购买类型三分法与 BuyGrid](roots/robinson-1967-industrial-buying-creative-marketing.md) | 强 |
 | [不用反向传播预训练 Transformer，验证损失反超 Adam](clips/2026-10-23-spicey-lemonade-pretrain-transformers-without-backprop.md) | [反向传播（用误差反传学习表示）](roots/rumelhart-1986-backpropagation.md) | 强 |
 | [不知道学什么，就学会学习、写作和表达](clips/2026-11-18-thedankoe-learn-to-learn-write-speak.md) | [远迁移存在吗？象棋、音乐和工作记忆训练的反面证据](roots/sala-gobet-2017-far-transfer.md) | 弱（模型复核通过） |
+| [2025 年的一篇论文：用进化策略微调大模型，不用反向传播，在 Countdown 算数题上胜过 GRPO 和 PPO](clips/2026-11-27-crazyshyyt-evolution-strategies-beat-rl-finetune.md) | [DeepSeekMath 论文（提出 GRPO 算法）](roots/shao-2024-deepseekmath-grpo.md) | 弱（模型复核通过） |
 | [WorkBuddy 播客：编程不再稀缺](clips/2026-10-18-ayi-ainotes-workbuddy-podcast-ai-era-skills.md) | [理解语言模型的谄媚（迎合用户）](roots/sharma-2023-sycophancy-language-models.md) | 弱（模型复核通过） |
 | [世界分成会用与不会用 ChatGPT](clips/2026-10-18-dotey-chatgpt-two-kinds-of-people.md) | [技能偏向型技术变革](roots/skill-biased-technological-change.md) | 弱（模型复核通过） |
 | [Postgres 吞掉各类专用数据库之后，能不能连 Redis 缓存也替掉](clips/2026-10-25-realchendahuang-can-postgres-replace-redis-cache.md) | [“一种数据库通吃”的时代已经过去](roots/stonebraker-2005-one-size-fits-all.md) | 弱（模型复核通过） |
@@ -337,6 +355,7 @@
 | [Claude Code 的 Task 工具原理](clips/2026-10-18-dotey-claude-code-task-subagent.md) | [别做多智能体](roots/yan-2025-dont-build-multi-agents.md) | 弱（模型复核通过） |
 | [Meta 的瘦编排器模式：编排器只管路由和检查，不做领域推理，14 个专项子 agent 各管一块](clips/2026-10-20-meta-thin-orchestrator-agent-architecture.md) | [别做多智能体](roots/yan-2025-dont-build-multi-agents.md) | 弱（模型复核通过） |
 | [Meta 的 MIMESIS：用真人行为训练的用户模拟器，比让助手模型扮用户更好练 agent](clips/2026-10-20-dair-ai-mimesis-user-simulator.md) | [τ-bench：工具、agent、用户三方交互的基准](roots/yao-2024-tau-bench.md) | 强 |
+| [网传长图（托名孙宇晨，没查到他说过）：别靠卖时间赚钱，用一张三列对标表找生意](clips/2026-11-30-jackklqu-sun-yuchen-dont-be-a-high-end-workhorse.md) | [从 0 到 1](roots/zero-to-one.md) | 弱（模型复核通过） |
 | [agent 的记忆先存原始轨迹，等新任务来了再现场整理，比事先提炼成反思或 skill 更好用](clips/2026-10-20-zhou-just-in-time-memory.md) | [ExpeL：大模型智能体是经验学习者](roots/zhao-2023-expel.md) | 强 |
 | [智谱唐杰团队开源 HarnessPro：agent 无标签自己改 harness，按"省钱、均衡、性能"三档进化，成本最多降 53%](clips/2026-10-24-qbitai-harnesspro-pareto-rsi.md) | [用大模型当裁判](roots/zheng-2023-llm-as-a-judge.md) | 强 |
 | [模拟用户给 agent 开了"简单模式"：451 名真人跑完整 τ-bench，对照 31 个大模型模拟器，模拟用户太配合、打分太宽，最好的也只有 76 分（真人 93 分）](clips/2026-10-22-zhou-sim2real-gap-user-simulation.md) | [用大模型当裁判](roots/zheng-2023-llm-as-a-judge.md) | 弱（模型复核通过） |
@@ -365,6 +384,11 @@
 - **agent 的本事靠写好的规矩还是靠模型**（第 12 轮）：据称泄露的 Claude Code 提示词让发帖人说“规矩一大半是人写的”，挑战苦涩的教训和 AGENTS.md 实测（文件真伪 Anthropic 没确认，其中真正的系统提示约 1161 行）；GSI 说靠给每类问题现编专用求解器，也挑战“通用方法加算力”。两条都是弱。
 - **学会学习能不能外溢到所有技能**（第 12 轮）：Dan Koe 说学会学习、写作、表达会外溢到任何技能；学习迁移研究和 Sala & Gobet 2017 的元分析都说远迁移很少发生（弱）。部分支持只在具体学科里练学习技能、以写促学效果小但为正。
 - **算法进步是指数还是超指数**（第 12 轮）：发帖人称 Anthropic 路演图显示超指数，Epoch 的测算是同样效果所需算力约 8 个月减半（指数）；那张图没刻度、注明仅为示意（弱）。
+- **对人难的事，对 AI 是不是也难**（第 13 轮）：[Alexandr Wang 的推断](clips/2026-11-23-alexandr-wang-superintelligence-is-arriving.md)说，黎曼猜想都证了，比它容易的 AI 研究自然也能自动化；莫拉维克悖论说两个“难”不是同一个排序，Anthropic 自己的报告也说完整的递归自我改进还没实现（都是弱）。
+- **长资料是全文塞进去，还是先检索**（第 13 轮）：Anthropic 2024 年建议 20 万 token 以内直接放全文；“迷失在中间”发现放在中间的信息模型用得差（弱，测的是 2023 年的模型）。拿自己的资料测一次就知道。
+- **先模仿还是先创新**（第 13 轮）：[托名孙宇晨的长图](clips/2026-11-30-jackklqu-sun-yuchen-dont-be-a-high-end-workhorse.md)说从 0 到 1 的核心是先模仿；《从 0 到 1》说正好相反（弱）。两边说的可能不是一件事：一个是个人找副业，一个是做垄断级的公司（推断）。
+
+第 13 轮更新：新增 7 处挑战，现在共 74 处，全部是弱。上面三组占 4 处；另外 2 处是[没有真正的随机](clips/2026-12-20-rishilectual-nothing-is-truly-random-claim.md)对贝尔定理和混沌理论，1 处是[进化策略微调大模型](clips/2026-11-27-crazyshyyt-evolution-strategies-beat-rl-finetune.md)对 GRPO（后来的版本换了更强的对手，差距缩到 1 个百分点左右）。
 
 第 12 轮更新：新增 7 处挑战，现在共 67 处。上面三组占 6 处；第 7 处是模拟顾客论文挑战“大模型模拟会漫画化”的担忧（CoMPosT），但只在平均分排序上成立，人群之间的差别照样复现不好。
 
@@ -392,6 +416,8 @@
 - **第 9 轮的证据边界**：[ETH 的外部核验](clips/2026-10-29-rishabhkio-why-3sat-result-matters.md)仍进行中；[Google 9 页 PDF](clips/2026-10-29-0xshoopy-google-long-running-agent-six-layers.md)出处未确认；[Manus 中文原作](clips/2026-10-29-dotey-manus-ai-native-org-transformation.md)正文受验证码限制，后续英文版只作校对；[内存预测](clips/2026-11-02-jun-song-ram-shortage-physical-ai.md)的 1%、机器人占比、全行业 2029 售罄与统一 5 年下限尚未核实。这些都不改已确认原则。
 
 - **第 12 轮的证据边界**：[Anthropic 路演图](clips/2026-11-18-hilbertspaess-anthropic-roadshow-compute-efficiency.md)只有发帖人和一篇 LessWrong 帖子说出自路演视频，原视频已下线；[冷邮件 0.27% 对 10%](clips/2026-11-18-coldemailchris-stop-ai-personalized-first-lines.md)是卖冷邮件外包的公司自述，没有样本量；[Manus 张涛分享](clips/2026-11-19-whereisvivien-manus-zhang-tao-pku-ai-product-talk.md)里的 ARR、token 消耗倍数等数字都没能核实；[GSI](clips/2026-11-23-gntalktalk-gsi-harness-250-breakthroughs.md)的成果只有 4 个阿达玛矩阵阶数被外部综述复算过；[Claude Code 提示词文件](clips/2026-11-18-tynric-carter-claude-code-system-prompt-leak.md)真伪没有官方确认。
+
+- **第 13 轮的证据边界**：[Neel Nanda 离职警告](clips/2026-12-20-maxforai-neel-nanda-leaves-deepmind-cot-monitoring-warning.md)引的《卫报》原文没读到，“6 到 12 个月”只从转述核对；他自己的推文写的是 3 到 12 个月。[Dario 的 AI 立法五原则](clips/2026-12-01-darioamodei-pace-the-frontier-part-two.md)里 Anthropic 已经做的事都是公司自述。[改 Qwen4 的 n-gram 表](clips/2026-12-06-rs-alonewolf-qwen4-ngram-table-knowledge-editing.md)的成绩是发布方自测，只改表是 92% 只见于发帖人的回复。[托名孙宇晨的长图](clips/2026-11-30-jackklqu-sun-yuchen-dont-be-a-high-end-workhorse.md)：搜他本人账号时被限流，不能说他绝对没说过。[销售心理学七页图](clips/2026-12-20-april-wangtong-how-to-sell-without-sounding-salesy.md)里 Wansink 1998 那篇没查到撤稿记录，也没查到有人重做。
 
 - **第 10 轮的证据边界**：[奇点预测](clips/2026-11-07-milesdeutscher-singularity-five-year-forecast.md)中的就业、工资及多位CEO引语未逐项匹配，未来年份不是事实；[skill 库教程](clips/2026-11-04-0xshoopy-skill-library-formula-trigger-procedure-checks.md)的“Anthropic 10页PDF”归属未确认；[Hassabis 演讲推荐](clips/2026-11-04-lesliedqbb-demis-hassabis-talk-one-person-companies.md)未取得被转述的演讲原件。
 
@@ -492,50 +518,60 @@
 - 达利欧与沈南鹏对谈是 2022 年 6 月的旧视频；“和魂洋才”是明治时期造的词，辞典最早用例是 1911 年；“日本是亚洲第一个被迫直面西方冲击的国家”不对，鸦片战争（1839）早于佩里来航（1853）
 - 宝玉“四个神经元”那条的“两千多种接法里不到 2%”原文正文里没有，是按页面数据算的（2197 格里 28 格，约 1.3%）
 
+第 13 轮（2026-12-20）：
+- 销售心理学：果酱（3% 对 30%）抄对了，但 2010 年合并 50 个实验平均接近零；“三档套餐”不是论文里的诱饵效应，更像折中效应（人爱选中间那档）；复印机实验漏了大请求那一半，空理由完全没用（24% 对 24%）
+- YC 七种护城河：不是 YC 列的，是 Helmer 2016 年的书；“准确率做到 99% 要多花 10 到 100 倍力气”被转述成“占 90% 工作量的 10%”
+- “进化策略打败强化学习”：论文 2025-09 就公开了；0.5B 模型上的“0.5% 对 14.4%”是第一版数字，第二版起对手已到 13.0%～13.5%；“15.5 倍”是另一个任务（答得更短）上的
+- “彻底解决 JEPA”：能对上的论文里，真机只测了按铃，40 次成 24 次，用了 1.6 万条轨迹，不是十几条；360-JEPA 是另一个人的论文，做全景图片，和这件事无关
+- 循环 Transformer：MiMiMo 的“38%”是加深做法多出来的参数，不是深度多 38%；23.0%→44.0% 是和不循环的原模型比，和同等计算量的加深做法比是 44.0% 对 45.1%
+- 宝玉转述 Dario：五条原则和数字都对；“伤敌 1000 自损 800”“9 家守规矩 1 家不守”是他自己加的
+- Neel Nanda：“人类快要跟不上 AI 进化的速度了”带了引号，其实是意译；“劫持编译器”那段在谷歌安全报告里确有原句，但帖子没写报告的结论：监控目前仍有效
+- [默认熵增](clips/2026-11-25-jawestenberg-assume-entropy.md)里引的《清单革命》那段话很可能是误引（按作者检索 4 个短语都没有，没有逐页翻书）；“每天 20 分钟保住技能”没找到出处
+- 生图模型编辑音频：去噪后语音可懂度反而从 0.9612 降到 0.9188
+- 黎曼猜想核验页 2026-11-27 更新，所有检查已跑完并通过（第 12 轮记的“两项还在跑”已过时）；仍没查到期刊同行评审
+
 ## 四、主题地图
 
 全部新知识按主题和发布年份分布，看关注点这几年怎么变。由 `tools/topic_map.py` 生成。
 
 <!-- topic-map:begin -->
-共 2112 条新知识（含已归档）。补课找来、还没认可的 36 条不计入。数字是每年存下的条数；按发布年份算，不是保存日期。
+共 2224 条新知识（含已归档）。补课找来、还没认可的 36 条不计入。数字是每年存下的条数；按发布年份算，不是保存日期。
 
 | 主题 | 更早 | 2023 | 2024 | 2025 | 2026 | 未知 | 合计 | 观点 / 工具 / 教程 |
 |---|---|---|---|---|---|---|---|---|
-| Agent 与 Skill |  | 8 | 38 | 116 | 176 | 1 | 339 | 81 / 200 / 58 |
-| 其他 |  | 25 | 32 | 47 | 105 |  | 209 | 81 / 111 / 17 |
-| AI 产品与创业 |  | 18 | 32 | 43 | 109 |  | 202 | 149 / 43 / 10 |
-| 模型与本地部署 |  | 9 | 14 | 27 | 147 |  | 197 | 28 / 136 / 33 |
-| 视频生成 |  | 2 | 10 | 18 | 158 |  | 188 | 17 / 76 / 95 |
-| 编程智能体 |  | 4 | 21 | 38 | 115 |  | 178 | 47 / 62 / 69 |
-| 设计与前端 |  | 8 | 17 | 39 | 68 |  | 132 | 9 / 86 / 37 |
-| 学习与研究 | 3 | 11 | 31 | 16 | 56 |  | 117 | 45 / 39 / 33 |
-| 增长与获客 | 13 | 2 | 15 | 20 | 60 | 1 | 111 | 57 / 24 / 30 |
-| 语音与数字人 |  | 9 | 41 | 19 | 42 |  | 111 | 1 / 95 / 15 |
-| 图像生成 |  | 11 | 29 | 45 | 21 |  | 106 | 1 / 62 / 43 |
-| 提示词与写作 |  | 5 | 17 | 61 | 20 |  | 103 | 10 / 17 / 76 |
-| 思维与成长 |  | 6 | 12 | 8 | 34 | 1 | 61 | 60 / 1 / 0 |
+| Agent 与 Skill |  | 8 | 38 | 116 | 188 | 1 | 351 | 85 / 208 / 58 |
+| 模型与本地部署 |  | 9 | 14 | 27 | 173 |  | 223 | 33 / 156 / 34 |
+| 其他 |  | 25 | 32 | 47 | 112 |  | 216 | 87 / 112 / 17 |
+| AI 产品与创业 |  | 18 | 32 | 43 | 118 |  | 211 | 157 / 43 / 11 |
+| 视频生成 |  | 2 | 10 | 18 | 162 |  | 192 | 17 / 79 / 96 |
+| 编程智能体 |  | 4 | 21 | 38 | 119 |  | 182 | 50 / 63 / 69 |
+| 设计与前端 |  | 8 | 17 | 39 | 77 |  | 141 | 11 / 93 / 37 |
+| 学习与研究 | 3 | 11 | 31 | 16 | 67 |  | 128 | 54 / 40 / 34 |
+| 语音与数字人 |  | 9 | 41 | 19 | 57 |  | 126 | 2 / 108 / 16 |
+| 增长与获客 | 13 | 2 | 15 | 20 | 61 | 1 | 112 | 58 / 24 / 30 |
+| 图像生成 |  | 11 | 29 | 45 | 26 |  | 111 | 3 / 65 / 43 |
+| 提示词与写作 |  | 5 | 17 | 61 | 26 |  | 109 | 13 / 17 / 79 |
+| 思维与成长 |  | 6 | 12 | 8 | 38 | 1 | 65 | 64 / 1 / 0 |
 | 日本 | 5 | 8 | 4 | 6 | 17 | 1 | 41 | 28 / 12 / 1 |
 | 历史与冷知识 |  | 3 | 1 | 3 | 9 |  | 16 | 14 / 1 / 1 |
-| 未分类 |  |  |  |  | 1 |  | 1 | 0 / 0 / 0 |
 
 **每个主题的代表**（先选已溯源的，再选观点类，最后按发布时间取最新）
 
 - **Agent 与 Skill**：[AlphaCodium 与流程工程](clips/2026-10-18-dotey-alphacodium-flow-engineering.md)、[Agent 智能体是模型能力的放大器](clips/2026-10-18-waytoagi-agent-model-capability-amplifier.md)、[ChatGPTMac版提示词触发共享屏幕](clips/2026-10-18-dotey-chatgpt-mac-screen-share-prompt.md)
+- **模型与本地部署**：[Karpathy 谈 GPT 现状](clips/2026-10-18-dotey-karpathy-state-of-gpt.md)、[合成数据与苦涩的教训讨论](clips/2026-10-18-dotey-synthetic-data-bitter-lesson.md)、[DeepSeek R1 论文解读：自学成才之路](clips/2026-10-18-oran-ge-deepseek-r1-paper-explained.md)
 - **其他**：[黄亚生预测中国模式走到尽头](clips/2026-10-18-bingliu34173809-huang-yasheng-china-model.md)、[缠论简纲思维导图](clips/2026-10-18-dtdt666-chanlun-mind-map.md)、[三旗理论：合法减税、保护资产、自由生活](clips/2026-10-18-eric-make-money-three-flags-theory.md)
 - **AI 产品与创业**：[学超级个体 Jack Butcher](clips/2026-10-18-starzq-jack-butcher-solo-brand.md)、[用 PHP 套现 5400 万美元](clips/2026-10-18-imwsl90-php-jquery-54m-dollars.md)、[开 100 家便利店经验写成选址指南](clips/2026-10-18-hitw93-convenience-store-site-selection.md)
-- **模型与本地部署**：[Karpathy 谈 GPT 现状](clips/2026-10-18-dotey-karpathy-state-of-gpt.md)、[合成数据与苦涩的教训讨论](clips/2026-10-18-dotey-synthetic-data-bitter-lesson.md)、[DeepSeek R1 论文解读：自学成才之路](clips/2026-10-18-oran-ge-deepseek-r1-paper-explained.md)
 - **视频生成**：[Sora 团队伯克利课堂分享字幕翻译](clips/2026-10-18-dotey-sora-team-berkeley-talk.md)、[Tripo Eden：先建地图再渲染](clips/2026-10-18-svpino-tripo-eden-world-model-map.md)、[视频世界模型的长期记忆改用"平面块"来存：一个场景约 10 万块、约 5MB，比逐像素点云小三个数量级，生成几百帧后画面和几何仍连贯](clips/2026-10-25-he-ppmem-persistent-planar-memory-video-world-models.md)
 - **编程智能体**：[AI 辅助编程带来的需求开发范式变化](clips/2026-10-18-dotey-ai-coding-requirements-shift.md)、[公司推广 AI 编程为何要靠内部](clips/2026-10-18-dotey-promote-ai-coding-in-company.md)、[AI 编程像人一样拆解任务的神仙项目](clips/2026-10-18-yangyi-task-breakdown-agent-project.md)
 - **设计与前端**：[设计师口袋心理学 53 个知识卡片](clips/2026-10-18-hitw93-designer-pocket-psychology.md)、[Anthropic 设计负责人谈 AI 时代设计流程](clips/2026-10-18-dotey-anthropic-design-process-ai-era.md)、[学 Vercel 设计系统的逻辑](clips/2026-10-18-mengkepm-vercel-design-system-learn-logic.md)
 - **学习与研究**：[Samuel 的跳棋程序：机器靠自己对弈学习，下得比写它的人还好](clips/2026-10-18-samuel-machine-learning-checkers.md)、[Taylor 1968：提问协商——四层需求（Q1～Q4）和馆员问清需求的五个过滤器](clips/2026-10-19-taylor-question-negotiation-information-seeking.md)、[AIDE：让用户给样本打"相关/不相关"，用主动学习猜出他真正想查的数据](clips/2026-10-18-dimitriadou-aide-active-learning-data-exploration.md)
+- **语音与数字人**：[agent 找出 Qwen3-TTS 里 417 个神经元，放大后会笑、耳语、插话（作者自测）](clips/2026-11-18-tensorslay-qwen-tts-dormant-neurons.md)、[端上全双工语音助手的门槛已经很低：三个小模型加云端对话 agent](clips/2026-12-20-leeoxiang-on-device-full-duplex-voice-assistant-stack.md)、[Felo 字幕实时翻译插件](clips/2026-10-18-jefferytatsuya-felo-subtitles-live-translation.md)
 - **增长与获客**：[采购中心和五种角色：企业买东西是一群人在组织里一起决定](clips/2026-10-18-webster-wind-organizational-buying-behavior.md)、[谢斯工业品购买者模型：几个部门一起买，冲突怎么解决决定了快慢](clips/2026-10-18-sheth-industrial-buyer-behavior.md)、[SPIN 销售法：大单靠按顺序提问让客户自己说出需求](clips/2026-10-18-rackham-spin-selling.md)
-- **语音与数字人**：[agent 找出 Qwen3-TTS 里 417 个神经元，放大后会笑、耳语、插话（作者自测）](clips/2026-11-18-tensorslay-qwen-tts-dormant-neurons.md)、[Felo 字幕实时翻译插件](clips/2026-10-18-jefferytatsuya-felo-subtitles-live-translation.md)、[Voicebox 论文视频中文字幕](clips/2026-10-18-dotey-voicebox-paper-translation.md)
-- **图像生成**：[Qwen 生图 Turbo 开放权重](clips/2026-10-18-qwendevs-qwen-image-turbo-open-weights.md)、[Qwen 换脸换头 LoRA 更新](clips/2026-10-18-lonely-mh-qwen-image-face-swap-lora.md)、[Qwen-Image 2.1 即将开源](clips/2026-10-18-qwendevs-qwen-image-2-1-early-access.md)
+- **图像生成**：[个人试用：把录音画成频谱图，生图模型 Nano Banana 3 能照文字要求去噪、加鸟鸣、删掉一个词](clips/2026-12-10-anion-ex-nano-banana-3-edits-audio-spectrogram.md)、[汗青的看法：Midjourney 几乎没对手，是因为审美没法考核](clips/2026-12-13-hq4ai-midjourney-aesthetics-cannot-be-measured.md)、[复古和真实感的 AI 创作方向](clips/2026-10-18-xiaojietongxue-retro-realistic-ai-creation.md)
 - **提示词与写作**：[Anthropic专家谈提示词工程师](clips/2026-10-18-eze-is-1-anthropic-prompt-engineering-notes.md)、[提示词精髓：有什么、做什么、怎么做](clips/2026-10-18-dotey-prompt-context-task-how.md)、[写提示词的三条路与第四条路：故事](clips/2026-10-18-lijigang-prompt-writing-fourth-path-story.md)
 - **思维与成长**：[张一鸣 66 条成长心得与延迟满足](clips/2026-10-18-sea-bitcoin-zhang-yiming-66-growth-tips.md)、[Paul Graham 谈超线性回报](clips/2026-10-18-dotey-paul-graham-superlinear-returns.md)、[一句话总结 AI 算法的含义](clips/2026-10-18-dotey-ai-algorithm-one-liner.md)
 - **日本**：[稟議和根回し：日本大企业里真正拍板的是起案人和事前协商](clips/2026-10-18-vogel-japanese-organization-decision-making.md)、[今天的上市公司还在用稟議管花钱：有预算也要再走一次稟議](clips/2026-10-18-kamiyama-budgeting-and-ringi-system.md)、[经产省 DXレポート：日本 CIO 倾向选大厂、接受老供应商的提案](clips/2026-10-18-meti-dx-report-2025-digital-cliff.md)
 - **历史与冷知识**：[日本稻田能否收二茬的回复](clips/2026-10-18-wangtianlaw-japan-rice-ratoon-crop.md)、[Kevin Roose 首次公开 Amodei 2017 年 OpenAI 内部文档《Big Blob of Compute》节选](clips/2026-11-18-kevinroose-amodei-big-blob-of-compute-excerpt.md)、[南明皇室受洗的冷知识：借调侃“历史老师去美国”说出来](clips/2026-10-18-tombkeeper-southern-ming-baptism.md)
-- **未分类**：[知识库20万token以内不用RAG：全文放进提示词加提示词缓存](clips/2026-11-23-nasuvit-z-nasuvit-z-skip-rag-full-context-prompt-caching.md)
 <!-- topic-map:end -->
 
 ## 五、补课

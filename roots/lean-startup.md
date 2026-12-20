@@ -33,3 +33,4 @@ verified: true
 | [OpenAI 企业用 AI 的七条经验](../clips/2026-10-18-shao-meng-openai-enterprise-ai-lessons.md) | 相近 | 弱（模型复核通过） |
 | [复旦分享：脑科学视角拆品牌营销](../clips/2026-10-18-yangyi-fudan-brand-marketing-neuroscience.md) | 直接源自 | 强 |
 | [Anthropic 设计负责人谈 AI 时代设计流程](../clips/2026-10-18-dotey-anthropic-design-process-ai-era.md) | 相近 | 弱（模型复核通过） |
+| [网传长图（托名孙宇晨，没查到他说过）：别靠卖时间赚钱，用一张三列对标表找生意](../clips/2026-11-30-jackklqu-sun-yuchen-dont-be-a-high-end-workhorse.md) | 相近 | 弱（模型复核通过） |

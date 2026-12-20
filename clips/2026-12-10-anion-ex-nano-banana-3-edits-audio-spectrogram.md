@@ -1,5 +1,5 @@
 ---
-title: "生图模型 Nano Banana 3 能直接编辑音频频谱图"
+title: "个人试用：把录音画成频谱图，生图模型 Nano Banana 3 能照文字要求去噪、加鸟鸣、删掉一个词"
 author: "anionex (@anion_ex)"
 url: https://x.com/anion_ex/status/2130544415945216059
 source: X
@@ -7,10 +7,10 @@ published: 2026-12-09 06:05 UTC
 saved: 2026-12-10
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
+status: 已整理
 kind: 观点
 topic: 图像生成
-roots: []
+roots: [gabeur-2026-image-generators-vision-learners, forsgren-2022-riffusion]
 ---
 
 ## 原文
@@ -42,3 +42,9 @@ https://t.co/qUIC2rWhSi
 
 ## 溯源
 
+- 核心主张：把声音画成频谱图，通用生图模型不经专门训练，就能照文字要求去噪、加鸟鸣、删掉一个词；作者由此猜想，凡是能画成图的数据都可能这样处理
+- 源知识：
+  - [图像生成模型是通用视觉学习者（Vision Banana）](../roots/gabeur-2026-image-generators-vision-learners.md) · 关系：直接源自 · 强弱：强。作者点名说 Nano Banana 3 延续了 Vision Banana 的思路，就是这篇论文：把分割、深度估计等任务都改成“生成一张图”。论文只测了视觉任务，没有测声音；用到声音上是作者这边的延伸
+  - [Riffusion：用生图模型画频谱图来生成音乐](../roots/forsgren-2022-riffusion.md) · 关系：相近 · 强弱：弱（模型复核通过）。同一个做法的前例：2022 年就有人把声音画成频谱图，交给生图模型处理，再转回声音。差别是 Riffusion 专门拿频谱图微调过 Stable Diffusion、用来生成音乐，这里直接用现成的通用模型来编辑
+- 本质：这条新知识本质上是“换一种表示（声音画成图），就能借用别的领域练好的模型”在音频编辑上的应用
+- 整理于：2026-12-20（第 13 轮）

@@ -33,3 +33,4 @@ verified: true
 | [Gumloop四人团队冲击十亿公司](../clips/2026-10-18-wanghao8080-gumloop-small-team-unicorn.md) | 相近 | 弱（模型复核通过） |
 | [两天用完 AI 额度，四天做营销的周节奏](../clips/2026-10-18-yihui-indie-ai-two-day-dev-week-rhythm.md) | 相近 | 弱（模型复核通过） |
 | [Doug Leone：风投最大的错是太早卖掉真正的赢家](../clips/2026-10-24-ayi-ainotes-doug-leone-vc-sold-winners-too-early.md) | 相近 | 弱（模型复核通过） |
+| [网传长图（托名孙宇晨，没查到他说过）：别靠卖时间赚钱，用一张三列对标表找生意](../clips/2026-11-30-jackklqu-sun-yuchen-dont-be-a-high-end-workhorse.md) | 挑战 | 弱（模型复核通过） |

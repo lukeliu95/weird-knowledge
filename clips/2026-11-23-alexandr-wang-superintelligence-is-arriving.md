@@ -1,5 +1,5 @@
 ---
-title: "超级智能正在到来：黎曼猜想被证明之后"
+title: "Alexandr Wang 推断：黎曼猜想被证明后，智力不再是瓶颈，超级智能正在到来"
 author: "Alexandr Wang (@alexandr_wang)"
 url: https://x.com/alexandr_wang/status/2124636606959345776
 source: X Article
@@ -7,10 +7,10 @@ published: 2026-11-22 22:50 UTC
 saved: 2026-11-23
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
+status: 已整理
 kind: 观点
 topic: 模型与本地部署
-roots: []
+roots: [alpoge-2026-rh-lean-proof, recursive-self-improvement, moravecs-paradox, anthropic-2026-when-ai-builds-itself, kulveit-2025-gradual-disempowerment]
 ---
 
 ## 原文
@@ -35,3 +35,12 @@ I notice a particular form of lazy thinking within the AI industry, which is tha
 
 ## 溯源
 
+- 核心主张：黎曼猜想这种人类公认最难的智力题都被 AI 参与证出来了，说明智力不再是瓶颈，剩下的是领域知识、工程对接和做实验；作者据此推断 AI 研究本身也会被自动化，所以要认真安排怎么推进，不能把社会“移交”给 AI。
+- 源知识：
+  - [Alpöge 与 Claude 的黎曼猜想 Lean 证明（公告与代码）](../roots/alpoge-2026-rh-lean-proof.md) · 关系：直接源自 · 强弱：强。全文的出发点就是这次证明（“I see the proof of the Riemann Hypothesis as clearly marking the beginning of a significant change”）。证明已由 Lean 与 Mathlib 社区声明背书，但形式核验通过不等于数学思路已被人读懂，也不能证明作者后面的推断。
+  - [递归自我改进](../roots/recursive-self-improvement.md) · 关系：直接源自 · 强弱：强。作者明说 AI 会聪明到能自动化全部 AI 研究、在改进自己这件事上超过人，并说难以想象在“fully unconstrained recursive self-improvement”下人还能保持控制。这是推断，没给数据。
+  - [莫拉维克悖论](../roots/moravecs-paradox.md) · 关系：挑战 · 强弱：弱（模型复核通过）。作者的推理是“对人最难的题 AI 都会了，比它容易的 AI 研究、生物研究就更不在话下”。莫拉维克悖论正好说：对人难不难，和对机器难不难不是一个排序，所以这一步跳不过去。
+  - [AI如何参与自身研发：进展、判断缺口与递归自改进边界](../roots/anthropic-2026-when-ai-builds-itself.md) · 关系：挑战 · 强弱：弱（模型复核通过）。作者说剩下的差距“不再是智力”，只是专门知识、对接和实验。这份报告（早于本文，厂商自报）说完整的递归自我改进还没实现、也不必然发生，差距在“选什么目标、信哪个结果”的判断力上，作者没把这一项列进去。
+  - [人类逐步失去影响力（渐进式失权）](../roots/kulveit-2025-gradual-disempowerment.md) · 关系：相近 · 强弱：弱（模型复核通过）。文末反对“超级智能不可避免，只要安全地做就行”，说不该接受把社会移交（handover）给 AI，要让人更有自主权。这篇论文讲的就是这个担心：即使没有突然失控，人也会一步步失去对经济、文化、国家的影响力。作者没引用它。
+- 本质：这条新知识本质上是递归自我改进（智能爆炸）的老推论，用“黎曼猜想被证明”当新证据再讲一遍；中间靠“对人难＝对 AI 难”这一步连起来，而这一步还没被证实
+- 整理于：2026-12-20（第 13 轮）

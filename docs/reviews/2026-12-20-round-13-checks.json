@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "round": 13,
+  "scope": 113,
+  "processed": {
+    "已整理": 25,
+    "已归档": 88
+  },
+  "new_roots": 69,
+  "relationships_checked": 97,
+  "internal_links_checked": 1142,
+  "errors": []
+}

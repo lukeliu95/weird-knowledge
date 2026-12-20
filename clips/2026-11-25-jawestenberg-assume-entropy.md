@@ -7,10 +7,10 @@ published: 2026-11-23 21:08 UTC
 saved: 2026-11-25
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
+status: 已整理
 kind: 观点
 topic: 思维与成长
-roots: []
+roots: [second-law-of-thermodynamics, jackson-2014-rethinking-repair, lehmans-laws-of-software-evolution, spiering-2021-minimal-dose-maintenance]
 ---
 
 ## 原文
@@ -337,3 +337,11 @@ What you do about it counts.
 
 ## 溯源
 
+- 核心主张：你在意的东西（身体、关系、生意、技能、系统）不投入就会变差，所以要先假设它会坏，给维护留预算；再选少数几样，用最小的量维持，其余主动放掉
+- 源知识：
+  - [热力学第二定律（熵增）](../roots/second-law-of-thermodynamics.md) · 关系：相近 · 强弱：强。作者在正文里明说借用物理的“熵”。只是比喻：第二定律说的是孤立系统的热力学熵不会减少；房间乱、朋友疏远、客户流失不是可以算出来的熵，也不是由这条定律推出来的
+  - [重新思考修理（“破损世界”思维）](../roots/jackson-2014-rethinking-repair.md) · 关系：相近 · 强弱：弱（模型复核通过）。两边都把“损坏和衰退是常态”当思考的起点，把维护看成正事而不是杂活（原文 Decay is the default、Most of life is maintenance 两节）。Jackson 讲的是技术和社会，这里讲的是个人生活和生意；作者没有引用他
+  - [雷曼软件演化定律](../roots/lehmans-laws-of-software-evolution.md) · 关系：相近 · 强弱：弱（模型复核通过）。原文 Decay is the default 一节说，软件就算没人动，周围的东西变了它也会坏；这和雷曼的“持续变化”是同一个机制：环境在变，不跟着改就越来越不合用。只对应软件这个例子，不覆盖全文
+  - [维持体能的最小运动量](../roots/spiering-2021-minimal-dose-maintenance.md) · 关系：相近 · 强弱：弱（模型复核通过）。对应原文“找到最小有效剂量”一节：维持比练出来省得多。综述说，强度不降的话，较年轻的人每周 1 次力量训练就能保住力量和肌肉，年长者保住肌肉可能要每周 2 次；原文说每周 2 次，方向一致。作者没有给出处
+- 本质：这条新知识本质上是“维护优先”的思路（衰退是常态，稳定要靠持续投入）在个人生活和小生意里的应用，“熵”在这里是比喻，不是物理推论
+- 整理于：2026-12-20（第 13 轮）

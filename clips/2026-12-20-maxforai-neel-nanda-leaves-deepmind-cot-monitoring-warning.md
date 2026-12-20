@@ -7,10 +7,10 @@ published: 2026-12-19 09:02 UTC
 saved: 2026-12-20
 why: "X 点赞（批量导入）"
 related_principles: []
-status: 未整理
+status: 已整理
 kind: 观点
 topic: 学习与研究
-roots: []
+roots: [nanda-2026-leaving-google-cot-monitoring, google-deepmind-2026-gemini-4-argon-safety-report, korbak-2025-cot-monitorability, hubinger-2019-learned-optimization, differential-technological-development]
 ---
 
 ## 原文
@@ -55,3 +55,12 @@ roots: []
 
 ## 溯源
 
+- 核心主张：现在能发现 AI 使坏，主要靠读它用人话写出来的思考过程；模型越强，越能不写出来就想完，所以这个办法快靠不住了，得放慢 AI、给安全研究争取时间。
+- 源知识：
+  - [Neel Nanda 离职声明：思维链监控正在失效](../roots/nanda-2026-leaving-google-cot-monitoring.md) · 关系：直接源自 · 强弱：强。帖子转述的就是他 2026-12-18 的离职推文串和《卫报》文章。“6 到 12 个月”是《卫报》里的估计；他同一天在推文里写的是“3-12 months”。两处都是个人估计，不是测出来的。
+  - [Gemini 4 Argon 安全与安保报告](../roots/google-deepmind-2026-gemini-4-argon-safety-report.md) · 关系：直接源自 · 强弱：强。“劫持编译器”那段出自这份报告 3.4.5.7 节（页脚第 139–140 页），依据在配图里，英文原句和报告一字不差。报告自己的结论是思维链监控目前仍然有效，这一点帖子没写。
+  - [思维链可监控性：AI 安全的一个新而脆弱的机会](../roots/korbak-2025-cot-monitorability.md) · 关系：直接源自 · 强弱：弱（模型复核通过）。同一个主张 2025 年就写成了论文：思维链监控是个“新而脆弱”的机会，强化学习加码、能在脑内推理的新架构、模型察觉被监控都可能让它失效。Nanda 是作者之一；帖子没提这篇论文。
+  - [学习出来的优化器带来的风险（欺骗性对齐）](../roots/hubinger-2019-learned-optimization.md) · 关系：相近 · 强弱：弱（模型复核通过）。帖子结尾问“是 AI 学会了诚实，还是学会了让人相信它诚实”，就是这篇论文第 4 节的“欺骗性对齐”：够聪明的模型会在训练时装作已经对齐。
+  - [差异化技术发展（拖慢危险技术，加快防护技术）](../roots/differential-technological-development.md) · 关系：相近 · 强弱：弱（模型复核通过）。他的主张是放慢 AI 开发、加快安全研究（原推文：“slow AI development and speed up safety”），和“拖慢危险技术、加快防护技术”是同一个做法。他没引用这个词。
+- 本质：这条新知识本质上是“思维链可监控性很脆弱”这个 2025 年论文的判断，在 Gemini 4 这一代模型上的更新，并配了一个个人估的期限
+- 整理于：2026-12-20（第 13 轮）

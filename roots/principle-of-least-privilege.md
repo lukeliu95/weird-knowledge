@@ -31,3 +31,4 @@ verified: true
 | [把 Claude Code 分成"司令官"和"部下"自主跑开发：主会话 Opus 只管计划、分工、验证、记录，实现、审查、调研交给 Sonnet / Haiku 的 subagent，用定义文件的工具栏和模型栏硬性限权](../clips/2026-10-25-xin-tech-commander-subordinate-agent-roles.md) | 换了说法 | 强 |
 | [Anthropic 平台负责人谈智能体时代工程师还要解决的问题](../clips/2026-10-29-turingbook-agent-era-engineering-problems-lesse.md) | 相近 | 弱（模型复核通过） |
 | [Anthropic 常驻 agent 指南的五个要点](../clips/2026-11-18-tekonburns-anthropic-always-on-agents-guide.md) | 相近 | 弱（模型复核通过） |
+| [MiniMax Code 研发负责人推荐 Claude Code 团队文章：最佳实践的重点从写提示词移到搭环境](../clips/2026-12-20-ronny-minimax-rethinking-claude-code-best-practices.md) | 直接源自 | 弱（模型复核通过） |

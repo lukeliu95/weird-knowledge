@@ -29,3 +29,4 @@ verified: true
 |---|---|---|
 | [不用反向传播预训练 Transformer，验证损失反超 Adam](../clips/2026-10-23-spicey-lemonade-pretrain-transformers-without-backprop.md) | 直接源自 | 强 |
 | [四个神经元怎么学会追光：《Watch a Brain Learn》图解](../clips/2026-11-18-dotey-four-neurons-learn-to-chase-light.md) | 相近 | 强 |
+| [2025 年的一篇论文：用进化策略微调大模型，不用反向传播，在 Countdown 算数题上胜过 GRPO 和 PPO](../clips/2026-11-27-crazyshyyt-evolution-strategies-beat-rl-finetune.md) | 直接源自 | 弱（模型复核通过） |

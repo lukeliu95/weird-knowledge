@@ -31,3 +31,4 @@ verified: true
 |---|---|---|
 | [Coding 产品是训练数据入口](../clips/2026-10-18-dotey-coding-product-data-flywheel.md) | 直接源自 | 强 |
 | [Opus 4.5 的跃升可能来自 Claude Code 收集的数据；它能压住自身的发散，有合适的 harness 就能自己跑](../clips/2026-10-25-mizchi-opus-45-harness-data.md) | 相近 | 弱（模型复核通过） |
+| [YC 用《7 Powers》讲 AI 创业的七种护城河（日文转述）](../clips/2026-11-27-hkunimitsu-yc-ai-startup-moats-top-7.md) | 换了说法 | 强 |

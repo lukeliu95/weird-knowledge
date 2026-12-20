@@ -35,3 +35,4 @@ verified: true
 | [24 小时在线的 agent 助理靠五样东西](../clips/2026-11-18-dotey-always-on-agent-five-parts.md) | 相近 | 弱（模型复核通过） |
 | [Anthropic 常驻 agent 指南的五个要点](../clips/2026-11-18-tekonburns-anthropic-always-on-agents-guide.md) | 相近 | 弱（模型复核通过） |
 | [Notion 万字手册：团队怎么和 AI 一起工作](../clips/2026-11-23-aiguide-notion-playbook-teams-with-ai.md) | 相近 | 弱（模型复核通过） |
+| [MiniMax Code 研发负责人推荐 Claude Code 团队文章：最佳实践的重点从写提示词移到搭环境](../clips/2026-12-20-ronny-minimax-rethinking-claude-code-best-practices.md) | 相近 | 弱（模型复核通过） |
