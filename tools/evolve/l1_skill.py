@@ -80,8 +80,7 @@ def cmd_build(a):
 def local_score(rows, mode, profile, skill, pos_index, neg_index):
     """本地模型（LOCAL_MODEL）打分。"""
     """mode：champ＝旧档案；skill＝口味 skill + 相似点赞；skill_neg＝再加相似没点。profile 参数就是 champ 用的那份文字。"""
-    out = {}
-    for r in rows:
+    def text(r):
         parts = []
         if mode == "champ":
             parts.append("【Luke 的档案】\n" + profile)
@@ -93,8 +92,8 @@ def local_score(rows, mode, profile, skill, pos_index, neg_index):
             parts.append("【他刷到过、但没有点赞的相似推文】\n" + "\n\n".join(f"- {e['text'][:400]}" for e in neg_index.top(r["text"], 4)))
         parts.append(f"【要判断的内容】作者 @{r.get('author', '')}\n{r['text'][:1200]}")
         parts.append("Luke 会点赞或想看这条吗？A 会，B 不会。只回答一个字母。")
-        out[r["id"]] = E.local("\n\n".join(parts))
-    return out
+        return "\n\n".join(parts)
+    return E.local_many(rows, text)
 
 
 def opus_score(rows, skill):
@@ -192,6 +191,8 @@ def cmd_refresh(_):
         b_ = local_score(rows, "skill", "", cand_skill, pos_index, None)
         y = {r["id"]: r["label"] for r in rows}
         ids = [i for i in y if i in a_ and i in b_]
+        if len(ids) < 0.95 * len(y):   # 考题没打全就不算数，不拿半份成绩换冠军
+            sys.exit(f"{tname} 只打上 {len(ids)}/{len(y)} 道，这周不换，候选留在 {cand.name}")
         if ids and 0 < sum(y[i] for i in ids) < len(ids):
             g, pb = P.paired(ids, a_, b_, y)
             res[tname] = {"n": len(ids), "auc_champion": P.auc(ids, a_, y), "auc_candidate": P.auc(ids, b_, y),

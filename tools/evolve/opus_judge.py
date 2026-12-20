@@ -23,7 +23,9 @@ def local_model():
 def local_name(model=None):
     """记进 scorer 的短名。不同模型的概率口径不同，成绩按它分开算。"""
     m = (model or local_model()).lower()
-    return "inkling" if "inkling" in m else "qwen" if "qwen" in m else m
+    if model is None and os.environ.get("LOCAL_NAME"):   # 服务里的模型名是别名时，真实模型的短名写在 .env 的 LOCAL_NAME
+        return os.environ["LOCAL_NAME"]
+    return "inkling" if "inkling" in m else "qwen4" if "qwen4" in m else "qwen" if "qwen" in m else m
 
 
 def local_ok(timeout=4):

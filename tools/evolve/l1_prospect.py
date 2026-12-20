@@ -92,9 +92,11 @@ def predict(a):
     rows = [json.loads(l) for l in Path(a.snapshot).read_text().split("\n") if l.strip()]
     profile = Path(a.profile).read_text() if a.cond != "c0" else ""
     index = E.Index(E.liked_docs({r["id"] for r in rows})) if a.cond == "c2" else None
+    got = E.local_many(rows, lambda r: E.prompt(r, a.cond, profile, index.top(r["text"], a.k) if index else []))
+    if len(got) < len(rows):   # 不写半份：盲测文件在，就不会再补
+        raise SystemExit(f"只打上 {len(got)}/{len(rows)} 条，这份快照先不记，下一轮再补")
     for r in rows:
-        ex = index.top(r["text"], a.k) if index else []
-        r["p"] = E.local(E.prompt(r, a.cond, profile, ex))
+        r["p"] = got[r["id"]]
     scorer = OJ.local_name()
     out = pred_path(a.snapshot, a.cond, a.profile, scorer)
     out.write_text("".join(json.dumps({"id": r["id"], "p": r["p"], "scorer": scorer}) + "\n" for r in rows))

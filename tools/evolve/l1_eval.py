@@ -10,7 +10,7 @@
   c2  给 Luke 档案 + 检索到的相似点赞（排除测试集里的条目）
   c3  c2 再加检索到的"刷到但没点"的推文做对照（取自时间线快照，排除测试集）
 
-私密内容（档案、点赞例子）只发给本地模型（.env 的 LOCAL_MODEL，2026-11-23 起是 Inkling 2 Mini）；jev 只能配 c0（只有公开的推文文本）。
+私密内容（档案、点赞例子）只发给本地模型（.env 的 LOCAL_MODEL，2026-11-23 起是 Inkling 2 Mini，2026-12-20 起是 Qwen4 35B）；jev 只能配 c0（只有公开的推文文本）。
 结果写进 private/l1/runs/ 和 private/l1/metrics.jsonl。
 """
 import argparse, collections, datetime as dt, json, math, os, re, sys, urllib.request
@@ -153,7 +153,10 @@ def local_top(system, text):
 # 下游门槛照旧。a、b 按"换算后落在门槛以上的比例和 Qwen 一样"两点对齐：
 #   like（点赞预测、问口味的提示词）对齐 0.6 和 0.4；explore（探索打分的提示词）对齐 0.6（好内容）和 0.5（最拿不准的中心）。
 # 2026-11-23 用 600 道未来考题、300 条随机候选上两边的分数拟合，对半验证，见 docs/2026-11-23-local-model-inkling.md。换模型要重新拟合
-RESCALE = {("inkling", "like"): (0.260, -2.018), ("inkling", "explore"): (0.256, -2.809)}
+# qwen4（2026-12-20）：对齐到换算后的 Inkling，也就是同一把刻度。用 774 道未来考题、300 条随机候选拟合，
+# 对半验证时 like 差 0～3 个百分点，explore 差 4～6 个百分点（每半只有 150 条），见 docs/2026-12-20-local-model-qwen4.md
+RESCALE = {("qwen4", "like"): (0.2648, -0.7530), ("qwen4", "explore"): (0.3816, -1.6457),
+           ("inkling", "like"): (0.260, -2.018), ("inkling", "explore"): (0.256, -2.809)}
 
 
 def local_ab(system, text, task="like"):
@@ -176,6 +179,32 @@ def local_ab(system, text, task="like"):
 
 def local(text):
     return local_ab(SYS, text)
+
+
+def local_many(rows, text_of, on_batch=None, workers=6):
+    """一批题并行打分，返回 {推文编号: 概率}。每 60 道调一次 on_batch(这一段的结果) 存盘；
+    有一道出错就打完这一段停下，没打上的不在结果里，不给默认分。"""
+    import concurrent.futures as cf
+    out = {}
+
+    def one(r):
+        try:
+            return r["id"], local(text_of(r)), None
+        except Exception as e:
+            return r["id"], None, e
+
+    with cf.ThreadPoolExecutor(workers) as pool:
+        for i in range(0, len(rows), 60):
+            res = list(pool.map(one, rows[i:i + 60]))
+            got = {k: p for k, p, e in res if e is None}
+            out.update(got)
+            if on_batch and got:
+                on_batch(got)
+            bad = [e for _, _, e in res if e is not None]
+            if bad:
+                print(f"本地模型打分出错，打了 {len(out)} 道先停：{bad[0]}", file=sys.stderr)
+                break
+    return out
 
 
 def jev(row):

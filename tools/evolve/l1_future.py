@@ -17,7 +17,7 @@
 - 负样本（A）：冠军上任以后的首页快照里没被点赞的，每份按编号哈希固定抽"为你推荐"25 条、关注流 15 条；
   快照满 48 小时才算负样本（他可能还会点），期间被点了赞的改算正样本
 - 打分用冠军原样（档案 + k 条相似点赞），相似点赞只从冠军上任时已知的点赞里找，正负样本条件一样。只用本地模型（LOCAL_MODEL），
-  不能用就留到下一轮，不换 Opus（口径不同）。每道题记 scorer；换了本地模型（2026-11-23 Qwen → Inkling），旧分存进 p_<旧模型>，
+  不能用就留到下一轮，不换 Opus（口径不同）。每道题记 scorer；换了本地模型（2026-11-23 Qwen → Inkling，2026-12-20 → Qwen4），旧分存进 p_<旧模型>，
   题目按新模型重打，成绩只算当前模型打的
 - 正样本来自 Luke 刷到的所有地方，负样本来自快照抽样，两边来源不完全一样，成绩会偏乐观，所以按负样本来源分开报
 - 日报（C）：冠军上任以后出的日报里 Luke 答过的条目，日报打分时的概率对他的"想看 / 不想看"。两个打分引擎口径不同，分开算
@@ -111,20 +111,18 @@ def cmd_update(a):
         # 相似点赞只从冠军上任时已知的里找：去掉之后新点的赞、之后日报里答的，以及考题本身
         frozen = set(new_likes) | {r["key"][2:] for r in jl(EXPLORE_LABELS) if r.get("digest", "") >= since} | {r["id"] for r in items}
         index = E.Index(E.liked_docs(frozen)) if ch["cond"] in ("c2", "c3") else None
-        done = 0
-        for r in todo:
-            try:
-                p_new = E.local(E.prompt(r, ch["cond"], profile, index.top(r["text"], ch.get("k", 8)) if index else []))
-            except Exception as e:   # 本地模型不能用：不换引擎（概率口径不同），留到下一轮
-                print(f"本地模型打分出错，打了 {done} 道先停：{e}")
-                break
-            if r.get("p") is not None:   # 换模型前的分留着
-                r["p_" + r.get("scorer", "qwen")] = r["p"]
-            r["p"], r["scorer"], r["scored_at"] = p_new, cur, f"{dt.datetime.now():{FMT}}"
-            done += 1
-            if done % 20 == 0:
-                save()
-        save()
+        byid = {r["id"]: r for r in todo}
+
+        def put(got):
+            for k, p_new in got.items():
+                r = byid[k]
+                if r.get("p") is not None:   # 换模型前的分留着
+                    r["p_" + r.get("scorer", "qwen")] = r["p"]
+                r["p"], r["scorer"], r["scored_at"] = p_new, cur, f"{dt.datetime.now():{FMT}}"
+            save()
+
+        # 本地模型不能用时不换引擎（概率口径不同），没打上的留到下一轮
+        done = len(E.local_many(todo, lambda r: E.prompt(r, ch["cond"], profile, index.top(r["text"], ch.get("k", 8)) if index else []), put))
         print(f"打分 {done} 道")
 
 
@@ -179,7 +177,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("update"); p.add_argument("--neg-foryou", type=int, default=25); p.add_argument("--neg-following", type=int, default=15)
-    p.add_argument("--max", type=int, default=300, help="一次最多打几道，0 不限；默认 300 道约 7 分钟，免得每小时的循环被拖住")
+    p.add_argument("--max", type=int, default=300, help="一次最多打几道，0 不限；默认 300 道约 3 分钟，免得每小时的循环被拖住")
     p = sub.add_parser("report"); p.add_argument("--write", action="store_true")
     a = ap.parse_args()
     if a.cmd == "report":

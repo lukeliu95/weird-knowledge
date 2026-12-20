@@ -10,7 +10,7 @@
   explore.py pick [--n 3]              抽签选这一轮的方向和侦察兵，给每个侦察兵写一份任务段落
   explore.py ingest <round>            收 inbox/<round>-*.json：去重、进候选池、记线索
   explore.py score [--engine auto]     给没打分的候选打分：Jev 分类（只发公开内容）、本地模型（LOCAL_MODEL，现在是 Inkling）打"想不想看"；
-                                       本地模型不能用时自动改用 Opus 5.5（claude -p，订阅用量），每条记 scorer；本地模型能用时，别的模型打过的新候选重打
+                                       本地模型不能用时留到下一轮（要用 Opus 得明写 --engine opus），每条记 scorer；本地模型能用时，别的模型打过的新候选重打
   explore.py digest [--size 10]        出一份日报：6 条最可能想看 + 2 条最拿不准 + 2 条新方向，顺序打乱；没答的日报再多也照出
   explore.py enrich <digest> <briefs>  把简介 subagent（tools/explore/BRIEF.md）交回的 JSON 并进日报，重写网页数据
   explore.py learn <digest> <letters>  记 Luke 的回答：letters 是想看的字母，如 ACF；都不想看写 -
@@ -321,7 +321,7 @@ def explore_prompt(r, profile, examples):
 
 
 def local_p(text):
-    return round(E.local_ab(SYS, text, task="explore"), 4)   # 模型不对或回不出 A/B 时报错，score 会改用 Opus 兜底
+    return round(E.local_ab(SYS, text, task="explore"), 4)   # 模型不对或回不出 A/B 时报错，score 把它留到下一轮
 
 
 def jev_quality(author, text):
@@ -351,7 +351,7 @@ OPUS_SYS = ("你在模拟一个具体的人：Luke。给你他的档案、他喜
 
 
 def opus_batch(rows, profile, index, k=12):
-    """本地模型不可用时的兜底：一批交给 Opus，回每条的概率。"""
+    """明写 --engine opus 时用：一批交给 Opus，回每条的概率。"""
     import opus_judge as OJ
     seen, ex = set(), []
     for r in rows:   # 例子取这批内容各自最像的几条，合起来去重
@@ -376,7 +376,8 @@ def cmd_score(a):
     pool = read_jsonl(POOL)
     expire(pool)
     cur = OJ.local_name()
-    engine = "local" if (a.engine == "local" or (a.engine == "auto" and OJ.local_ok())) else "opus"
+    # 2026-12-20 起不再自动改用 Opus（Luke：订阅的 Opus 是开发用的）。本地模型不能用就不打分，留到下一轮；要用 Opus 得明写 --engine opus
+    engine = "opus" if a.engine == "opus" else "local"
     # 本地模型能用时，别的模型（换模型前的 Qwen、兜底的 Opus）打过分的新候选也重打，一份日报里的分尽量出自同一个模型
     stale = lambda r: engine == "local" and "p" in r and r.get("scorer", "qwen") != cur  # noqa: E731
     todo = [r for r in pool if r["status"] == "new" and ("p" not in r or stale(r) or (a.quality and "q_primary" not in r))][: a.limit]
@@ -405,6 +406,8 @@ def cmd_score(a):
                 pass
         if engine != "local" or ("p" in r and not stale(r)):
             continue
+        if fails >= 3:   # 本地模型连续出错，这一轮不再试，Jev 分类照做
+            continue
         try:
             p_new = local_p(explore_prompt(r, profile, index.top(text, champ.get("k", 8))))
             if "p" in r:   # 换模型前的分留着
@@ -413,12 +416,11 @@ def cmd_score(a):
         except Exception as e:
             fails += 1
             if fails >= 3:
-                print(f"本地模型连续出错，剩下的改用 Opus：{e}", file=sys.stderr)
-                engine = "opus"
+                print(f"本地模型连续出错，剩下的留到下一轮：{e}", file=sys.stderr)
         if i % 25 == 0:
             print(f"  {i}/{len(todo)}", file=sys.stderr, flush=True)
             write_jsonl(POOL, pool)
-    if engine == "opus" or fails:   # 兜底：没打上分的按 15 条一批交给 Opus（候选少于 3 条时本地模型出错也要兜底）
+    if engine == "opus":   # 只有明写 --engine opus 才走这里，按 15 条一批
         rest = [r for r in todo if "p" not in r]
         for b in range(0, len(rest), 15):
             batch = rest[b:b + 15]
