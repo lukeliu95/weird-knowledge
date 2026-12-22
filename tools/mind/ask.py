@@ -193,6 +193,15 @@ def taste_skill():
     return (E.PRIVATE / "luke" / champ["profile"]).read_text()
 
 
+HANDOFF_DAY = "2026-10-28"   # 这天以前认的规律已经在交给 Lukee 的画像里，提问方会交进来
+
+
+def new_rules():
+    """交接以后 Luke 新认的规律（distill.py confirm 写的）。2026-12-22 他选了进化方案 A：这些由 lukeeMind 自己记、自己用。"""
+    rows = [r for r in read_jsonl(DIR / "rules.jsonl") if r.get("status") == "已确认" and r.get("decided", "")[:10] > HANDOFF_DAY]
+    return "\n".join(f"- {clean_ids(r['rule'])}" + (f"（不适用：{clean_ids(r['when_not'])}）" if r.get("when_not") else "") for r in rows)
+
+
 def build_prompt(question, options, context, examples, with_sources=False, notes=False, basis="old", profile=""):
     rules = principles_with_sources() if with_sources else principles()
     if profile:
@@ -201,6 +210,9 @@ def build_prompt(question, options, context, examples, with_sources=False, notes
     else:
         # 没交画像：只给原则和口味 skill（口味 skill 留在 lukeeMind，它决定 lukeeMind 上网学什么）
         parts = ["【他确认过的做事原则】\n" + rules, "【Luke 的口味说明】\n" + taste_skill()]
+    own = new_rules()
+    if own:
+        parts.append("【他最近认过的拿主意规律】（从他的真实选择里提炼、他本人认过）\n" + own)
     if examples:
         parts.append("【他以前的相似选择】（只看他怎么判断，不要把里面的客户和项目事实搬到这次）\n" +
                      "\n\n".join(f"题：{e['text'][-700:]}\n他选了：{e['choice']}" +
@@ -310,6 +322,11 @@ def cmd_report(_):
     rows = [r for r in read_jsonl(ASKS) if r.get("luke")]
     allq = read_jsonl(ASKS)
     print(f"提问 {len(allq)} 次，回填 {len(rows)} 次（放权级别由 Lukee 记，这里只报够不够门槛）")
+    auto = [r for r in rows if r.get("recorded_by") == "harvest"]
+    na = [r for r in allq if r.get("not_asked") and not r.get("luke")]
+    print(f"  其中从会话里自动取回 {len(auto)} 次，一致 {sum(r['agree'] for r in auto)}/{len(auto)}；"
+          f"提问方没问 Luke 就做了 {len(na)} 次，其中本该问他的 {sum(bool(r.get('must_ask_luke')) for r in na)} 次"
+          f"（事后被他否掉 {sum(bool(r.get('corrected_after')) for r in na)} 次）")
     g = collections.defaultdict(list)
     for r in rows:
         g[r["category"]].append(r)

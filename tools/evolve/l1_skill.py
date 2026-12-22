@@ -67,6 +67,8 @@ def cmd_build(a):
         "【他自己发的帖（随机 40 条，截断）】\n" + "\n".join(f"- {r['text'][:160]}" for r in rng.sample(own, min(40, len(own)))),
         "【他亲口说过想看 / 不想看的（不当考题的那部分，最值钱）】\n" + ("\n".join(
             f"- {'想看' if r['label'] else '不想看'}：{r['text'][:160]}" for r in T.luke_labels() if r["id"] not in ban) or "（暂时没有）"),
+        "【他干活时主动贴给 agent 的链接和当时说的话（不是刷到的，是他特意拿来用的，比点赞更强；最近 60 条）】\n" + ("\n".join(
+            f"- {r['url'][:100]}：{r.get('said', '')[:80]}" for r in T.jl(E.PRIVATE / "explore" / "pastes.jsonl")[-60:]) or "（暂时没有）"),
         '只输出 JSON：{"skill": "skill 正文（markdown）"}',
     ]
     out = OJ.ask_json("你是一个擅长从行为数据里归纳个人口味的分析师。只输出 JSON。", "\n\n".join(parts), timeout=900)

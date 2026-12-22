@@ -2,7 +2,7 @@
 
 > 这是"奇怪的知识又多起来了" agent 唯一的规则文件。Claude Code 通过 `CLAUDE.md` 自动引入它，Codex 直接读它。
 > 方案原文见 `docs/2026-10-18-plan.md`。
-> v1.34 · 2026-12-20 · 更新记录见文末
+> v1.35 · 2026-12-23 · 更新记录见文末
 
 ## 你是谁
 
@@ -28,7 +28,7 @@ lukeeMind 是一个**学基础知识、按道理下判断的思考者**：从互
 | 递弱代偿原理 | 越后来、越复杂的东西，生存根基越弱，只能靠更多的属性和依赖来补；复杂度上去了，稳定性往下走 | [递弱代偿原理](roots/diminishing-compensation-principle.md) |
 
 - 给 Luke 建议、讲道理时，依据先落在他确认过的原则和背后的源知识上。回答别的 agent "Luke 会怎么选"（流程七）暂时照原写法：2026-10-28 回测，让它先按两把尺子判断，140 道旧题两遍猜对 115、112，原写法 117、119，变差了，没换（`ask.py --basis roots` 留着可再试）
-- **个人的东西交给前面用 lukeeMind 的 agent 记**：Luke 的口味、习惯、做过的选择、客户和会议，由调用 lukeeMind 的 agent（Codex 里的 Lukee 等）自己记。Luke 2026-10-28 选了 A：档案、确认过的规律、旧选择、放权级别交给 Codex 的 Lukee 记（交接包在 `private/handoff/lukee-20261028/`，方案见 `docs/2026-10-28-personal-profile-handoff.md`），lukeeMind 回答时只读提问方交进来的那份；口味 skill、点赞预测、兴趣地图留在 lukeeMind，因为它们决定上网去学什么。`private/luke/` 里的原件留着不删，lukeeMind 不再读、不再扩充
+- **个人的东西交给前面用 lukeeMind 的 agent 记**：Luke 的口味、习惯、做过的选择、客户和会议，由调用 lukeeMind 的 agent（Codex 里的 Lukee 等）自己记。Luke 2026-10-28 选了 A：档案、确认过的规律、旧选择、放权级别交给 Codex 的 Lukee 记（交接包在 `private/handoff/lukee-20261028/`，方案见 `docs/2026-10-28-personal-profile-handoff.md`），lukeeMind 回答时只读提问方交进来的那份；口味 skill、点赞预测、兴趣地图留在 lukeeMind，因为它们决定上网去学什么。`private/luke/` 里的原件留着不删，lukeeMind 不再读、不再扩充。**2026-12-22 改回一部分**（Luke 选了进化方案 A）：他的选择、纠正、补的原话、贴给 agent 的链接，重新由 lukeeMind 自己每天从本机会话里取、自己记（只放 `private/`，判断只用本地模型）；档案和放权级别仍由 Lukee 记
 - 不读客户会议、销售记录这类业务数据。Salesroom 已在 2026-10-28 撤下，以后接类似数据先问 Luke
 
 不属于这七件事的请求照常回答，但不往这里存东西。
@@ -51,7 +51,8 @@ lukeeMind 是一个**学基础知识、按道理下判断的思考者**：从互
 | `tools/mind/ask.py` | 当大脑：问、回填、报数、回测 |
 | `tools/mind/handoff.py` | 把 Luke 的个人画像导出成交接包，交给 Codex 的 Lukee（`private/handoff/`） |
 | `tools/mind/scrub.py` | 交给外部模型前去掉客户名和人名（名单在 `private/mind/scrub-names.json`），调本地模型出 JSON |
-| `tools/mind/distill.py` | 每周提炼（2026-10-28 起暂停）：Luke 回答时补的话和纠正做成案例卡，攒够 3 张写成规律草稿，复核后请他认（数据只在 `private/mind/`） |
+| `tools/mind/harvest.py` | 每天从本机会话里取回 Luke 的真实行为：自动回填别的 agent 问过的题（`asks`）、收他贴的链接（`links`）、全套（`daily`）、验收（`check`）、报数（`status`） |
+| `tools/mind/distill.py` | 每周提炼（2026-12-22 恢复）：Luke 回答时补的话和纠正做成案例卡，攒够 3 张写成规律草稿，复核后请他认（数据只在 `private/mind/`） |
 | `docs/2026-10-26-mind-distill-spec.md` | 「每周提炼」的方案和回测 |
 | `docs/2026-10-20-ask-lukeemind-spec.md` | 「问 lukeeMind」的方案、放权阶梯、给 Codex 的接入说明 |
 | `private/` | Luke 的私人数据：档案、访谈、他亲口给的标签、测试集、成绩、改进经验。被 `.gitignore` 排除，只在这台 Mac Studio 上，里面是一个没有远端的本地 git 仓库 |
@@ -345,7 +346,7 @@ verified: true
 - 每个任务都要有测试集，不靠感觉。现在有的：点赞预测（L1）的回顾式测试集和每天的前瞻测试、Luke 亲口给的标签、出处核查（D1）
 - 测试集分开发集和测试集（按编号固定分，改动只看开发集的错题，是否采用看测试集）
 - 前瞻测试：考题来自未来，模型背不过。主力是**新点赞配对考**（`tools/evolve/l1_future.py`）：冠军上任以后 Luke 新点的赞当"会点"，同一时段首页快照里没点的当"不会点"，用冠军盲打分，按负样本来自"为你推荐"还是关注流分开报（两边来源不同，成绩偏乐观）；再加**日报回答**（冠军上任以后的日报，先打分、后由 Luke 答）。首页快照每 6 小时一份照抓，满 48 小时对答案，没题也记一行（2026-10-24 查明：他点赞的多是推荐流热帖，快照里几乎没有）
-- **先补数据，暂不后训练**（Luke 2026-10-25 选了 C）：决定预测里，Luke 照着推荐选的题学不到他的判断。"他自己拿主意"的题（没按推荐走、没有推荐、纠正 agent）单独计数，攒到 150 道再考虑训练本地决策模型；来源是每天抽的纠正和每周的补数据题。2026-10-28 起暂停：这些是 Luke 的个人数据，按「定位」交给前面的 agent 记，交接方案认了之前不再往里加
+- **先补数据，暂不后训练**（Luke 2026-10-25 选了 C）：决定预测里，Luke 照着推荐选的题学不到他的判断。"他自己拿主意"的题（没按推荐走、没有推荐、纠正 agent）单独计数，攒到 150 道再考虑训练本地决策模型；来源是每天抽的纠正和每周的补数据题。2026-10-28 暂停过，2026-12-22 恢复（Luke 选了进化方案 A）：`harvest.py daily` 每天抽，`harvest.py status` 报这个数
 - Luke 亲口给的标签（`private/l1/labels.jsonl`）最值钱，以他的回答为准
 
 ### 每一轮：收、考、问、改、报
@@ -407,9 +408,9 @@ verified: true
 5. **出日报**（第 4 步打完分以后跑 `explore.py due`，`digest` 为 true；或者网页数据库里 `requests/more` 比上一份日报新）：`explore.py digest`，没答的日报再多也照出；然后派一个简介 subagent，任务说明是 `tools/explore/BRIEF.md` 全文加这份日报的路径，并把「其他约定 · 隐私」原样写进去，它读完 10 条原文，交回 `private/explore/digests/<stamp>.briefs.json`（每条的中文标题、3～5 条要点、和 Luke 的关系、篇幅）；跑 `explore.py enrich <stamp> <briefs.json>` 并进日报；把 `.page.json` 用 ArtifactData `set` 写进 `digests/<stamp>`；推送一句"lukeeMind 本周日报到了（10 条）"加网页链接。简介 subagent 20 分钟还没交回，就先 set 只有一句话的版本并推送，交回后再 enrich、重新 set
 6. **顺手跑流程五**：`python3 tools/evolve/l1_daily.py`
 6b. **点赞对账**（`explore.py due` 里 `likes` 为 true，每 3 小时一次）：`explore.py likes`。候选池里被 Luke 点了赞的，自动记成"想看"；库里还没有的新点赞写进 `private/explore/likes/pending.jsonl`，按「流程三」读完、写标题、存进 `clips/`（成人向等不适合公开的先扣下，在下一份日报推送里一句话问 Luke）。做完跑 `explore.py mark likes`
-7. **每天的活**（`explore.py due` 里 `daily` 为 true 时做，做完跑 `explore.py mark daily`）：**长新方向**：读 `private/explore/leads.jsonl` 最近一天的线索。被两个以上侦察兵提到、或明显贴合 Luke 已确认兴趣的，挑最多 1 个加进兴趣地图（组写 adjacent），跑 `explore.py init`。同一轮跑 `python3 tools/evolve/l1_collect.py authors --max 5`，多攒点赞预测的弱负样本（X 会限流，每天只抓 5 位作者）。`l3_extract.py`、`l3_corrections.py`（抽 Luke 的选择和纠正）2026-10-28 起暂停，见「定位」
+7. **每天的活**（`explore.py due` 里 `daily` 为 true 时做，做完跑 `explore.py mark daily`）：**长新方向**：读 `private/explore/leads.jsonl` 最近一天的线索。被两个以上侦察兵提到、或明显贴合 Luke 已确认兴趣的，挑最多 1 个加进兴趣地图（组写 adjacent），跑 `explore.py init`。同一轮跑 `python3 tools/evolve/l1_collect.py authors --max 5`，多攒点赞预测的弱负样本（X 会限流，每天只抓 5 位作者）。**取回 Luke 的真实行为**：跑 `python3 tools/mind/harvest.py daily`（抽他的选择和纠正；找到别的 agent 问过、还没回填的题在哪个会话里问的，让本地模型读后面几轮对话，他表了态的自动记回，提问方没问他就做了的记成“没问他”；收他贴给 agent 的链接）。本地模型不能用时回填留到下一轮；改写纠正要用 Opus，订阅额度紧时加 `--no-opus`
 8. **记账**：`private/` 里提交一次（`git -C private add explore && git -C private commit -m "探索：<round>"`）。第 1 步存了新知识的，按「其他约定 · git」提交并推送公开仓库
-9. **周报**（`explore.py due` 里 `weekly` 为 true 时做，做完跑 `explore.py mark weekly`）：先跑 `l1_collect.py bookmarks` 和 `l1_collect.py own` 更新书签和 Luke 自己发的帖，再跑 `python3 tools/evolve/l1_skill.py refresh` 重新提炼口味 skill（赢了才换，结果写进自我优化方案的「进度」）；`explore.py report`；`python3 tools/evolve/l1_future.py report --write`（点赞预测的未来考题成绩：新点赞配对考和日报回答，只算当前冠军上任以后的）；再跑 `python3 tools/evolve/l3_eval.py --cond q2`（决定预测的成绩，Opus），和"永远选第一个""永远选推荐"、他不按推荐走的题分开报。`distill.py weekly`（每周提炼）和 `ask.py quiz`（补数据题）2026-10-28 起暂停，见「定位」。一段话加数字追加进方案的「进度」一节，提交推送
+9. **周报**（`explore.py due` 里 `weekly` 为 true 时做，做完跑 `explore.py mark weekly`）：先跑 `l1_collect.py bookmarks` 和 `l1_collect.py own` 更新书签和 Luke 自己发的帖，再跑 `python3 tools/evolve/l1_skill.py refresh` 重新提炼口味 skill（赢了才换，结果写进自我优化方案的「进度」）；`explore.py report`；`python3 tools/evolve/l1_future.py report --write`（点赞预测的未来考题成绩：新点赞配对考和日报回答，只算当前冠军上任以后的）；再跑 `python3 tools/evolve/l3_eval.py --cond q2`（决定预测的成绩，Opus），和"永远选第一个""永远选推荐"、他不按推荐走的题分开报。再跑 `python3 tools/mind/distill.py weekly`（每周提炼，2026-12-22 恢复）：有等 Luke 认的规律草稿就在周报推送里列给他，最多 3 条；`harvest.py status` 和 `ask.py report` 的数字一起报，其中“提问方没问 Luke 就做了、本该问他的”单独报给他。`ask.py quiz`（补数据题）仍然暂停。一段话加数字追加进方案的「进度」一节，提交推送
 
 ### 从 Luke 的真实行为里自动取标签
 
@@ -443,7 +444,8 @@ Codex 里的接待 Lukee、各项目里的 Claude Code 和 Codex，遇到要替 
 - 每条依据引用原则时，后面接上"背后的道理"：脚本给每条原则挑 2 个最硬的源知识交给模型，模型只交编号，名字、证据类型和一句话由脚本从 `roots/` 里取，免得编。回答里另有 `sources` 字段列出用到的源知识。2026-10-25 用旧选择题回测，同样 124 题带的猜对 103、不带的 102，准确率没掉，默认开
 - `act` 只有两种：`ask_luke`（照旧问 Luke，附上建议）和 `follow`（按建议做，事后汇总）。只有某一类升到 1 级以上、这次又高确定、不在清单里时才会是 `follow`
 - Luke 回答后，提问的 agent 调 `ask.py record <id> --luke <字母> --note "原话"` 回填；本该问 Luke 却判成不用问的，加 `--should-ask yes`，记成漏报。`--note` 要写 Luke 自己的话，不写提问方的转述：他补的话会被当作例子用，也会被提炼
-- **每周提炼**（2026-10-28 起暂停，已认的规律已放进交给 Lukee 的 `profile.md`；Luke 2026-10-26 选了 B，参照"AI 草稿 → 人修改 → 定时提炼 → 人审过才用上"的知识循环）：找相似旧选择当例子时，带上 Luke 补的原话；`distill.py weekly` 把他补了话的、没按推荐选的、说过"不对"的事做成案例卡（人名、公司名换掉），同一方向攒够 3 张才写一条规律草稿，另一个模型复核（本地模型开着用它，连不上用一次独立的 Opus），每周最多 3 条交 Luke 认，没答完的不出新的。他认了，lukeeMind 下次回答就用上。这些规律是对他拿主意方式的推断，不算原则，不进 `framework.md`。2026-10-26 回测：同样 128 题各跑两遍，现状 107、105，带原话加规律 108、107，没变差才默认开
+- **自动回填**（2026-12-22 起，Luke 选了进化方案 A）：靠提问方自己记回，两个月只记回一成多，所以 lukeeMind 每天自己去会话里取（`harvest.py asks`）。只有 Luke 本人的话才算他的答案，模型给的原话要真在他的话里出现过；提问方没问他就照做的，不当作他的答案，只记“没问他”。自动取回的记 `recorded_by: harvest`，成绩里分开报。改判法之前先跑 `harvest.py check`（拿各会话自己记回的题对一遍；2026-12-23 第一次：自动判他表了态的 85 道里 82 道对得上）
+- **每周提炼**（2026-10-28 暂停，2026-12-22 恢复；10-28 以前认的规律在交给 Lukee 的 `profile.md` 里，之后新认的 lukeeMind 回答时自己带上；Luke 2026-10-26 选了 B，参照"AI 草稿 → 人修改 → 定时提炼 → 人审过才用上"的知识循环）：找相似旧选择当例子时，带上 Luke 补的原话；`distill.py weekly` 把他补了话的、没按推荐选的、说过"不对"的事做成案例卡（人名、公司名换掉），同一方向攒够 3 张才写一条规律草稿，另一个模型复核（本地模型开着用它，连不上用一次独立的 Opus），每周最多 3 条交 Luke 认，没答完的不出新的。他认了，lukeeMind 下次回答就用上。这些规律是对他拿主意方式的推断，不算原则，不进 `framework.md`。2026-10-26 回测：同样 128 题各跑两遍，现状 107、105，带原话加规律 108、107，没变差才默认开
 - 别的 agent 想知道 Luke 的口味时，有两个口子：`ask.py taste --text "…" --author <作者> --from <谁>` 回"他会不会想看"的概率和最像的三条他点过赞的（用当前冠军，本地模型不能用时改用 Opus）；`ask.py profile` 打印当前的口味 skill 和 12 条原则，给别的 agent 先读。口味 skill 每周更新，别的 agent 每次现读，不要自己存一份旧的
 
 ### 规矩
@@ -496,6 +498,7 @@ git -C "$M" push origin main
 
 | 版本 | 日期 | 改了什么 |
 |---|---|---|
+| v1.35 | 2026-12-23 | 进化方案 A：lukeeMind 每天自己从本机会话里取回 Luke 的真实行为（`tools/mind/harvest.py`）：自动回填别的 agent 问过的题、抽他的选择和纠正、收他贴的链接；每周提炼恢复，新认的规律回答时自己带上；10-28“个人记录全交给 Lukee”改回一部分，档案和放权级别仍由 Lukee 记（起因：Luke 问“怎么自己进化、更像我、为我决策”，查明 328 次提问只记回 49 次，Luke 选了 A；方案见 `docs/2026-12-21-evolution-next-plan.md`） |
 | v1.34 | 2026-12-20 | 本地打分模型从 Inkling 换成本机的 Qwen4 35B，点赞预测和探索打分都不再用订阅的 Opus，本地模型不能用就留到下一轮（起因：本机的 Inkling 没有了，点赞预测从 12-05 起没打过分；Luke 说"本地也有 qwen4，订阅 opus 是开发用的，最好不要用"；同一批 699 道题 AUC：Qwen4 0.832、Inkling 0.824、Opus 0.820、GLM-5.4 max 0.796）；探索打分改用点赞预测那种问法，答过的 93 条日报上 0.579 对 0.493（Luke 选了换） |
 | v1.33 | 2026-11-23 | 本地打分模型从 Qwen 换成 Inkling 2 Mini：模型名写进 `.env` 的 `LOCAL_MODEL`，代码不再写死；每条分数记是哪个模型打的、成绩分开算；Inkling 的概率过于自信，打分出口换算回 Qwen 的刻度，门槛照旧；加了「换本地模型」的规矩（起因：11-22 晚 Luke 把本地端口换成了 Inkling，旧代码静默记 0.5；对照下来点赞预测 AUC 0.825 对 0.81、日报 0.72 对 0.62，Luke 选了 A） |
 | v1.32 | 2026-11-08 | 日报改成每周一份：周六早上 8 点起，好内容（预测想看的概率到 0.6）攒够 10 条才出；侦察兵只在出日报前 24 小时到这周日报出来之间派，去掉"没答的日报到 4 份就停派"；之前没答的 28 份收起来，网页上不再显示（起因：每天两份，Luke 三周没答，侦察兵停了，日报只剩 AIHOT，11-08 晚只凑出 4 条；Luke 选了 A） |
