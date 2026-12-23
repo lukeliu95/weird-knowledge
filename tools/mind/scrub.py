@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evolve"))
 import l1_eval as E  # noqa: E402
 
 NAMES = E.PRIVATE / "mind" / "scrub-names.json"
-HONORIFIC = re.compile(r"[一-鿿぀-ヿA-Za-z]{1,8}(?:氏|さん|様|さま|部長|課長|社長|会長|専務|常務)")
+HONORIFIC = re.compile(r"[一-鿿぀-ヿA-Za-z]{1,8}(?:氏|さん|様|さま|部長|課長|社長|会長|専務|常務|部长|课长|社长|会长|专务|常务|总监|经理)")
 
 
 def all_customer_names():

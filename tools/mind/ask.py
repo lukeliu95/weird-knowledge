@@ -164,6 +164,28 @@ def load_choices(path, before="", client=""):
     return out
 
 
+def own_choices(before="", client=""):
+    """lukeeMind 自己手里的旧选择：问过、Luke 也答了的题（会话记回的和 harvest 自动取回的）。
+    只取答案在这次提问之前就已经记下的、同一客户或不涉及客户的；交给模型前去掉客户名和人名。"""
+    import scrub as S
+    names = S.all_customer_names()
+    out = []
+    for r in read_jsonl(ASKS):
+        opts = r.get("options") or {}
+        if r.get("luke") not in opts or (r.get("client") and r["client"] != client):
+            continue
+        if before and (r.get("recorded") or r.get("at", "")) >= before:
+            continue
+        text = r["question"] + "\n" + "\n".join(f"{k}. {v}" for k, v in opts.items())
+        out.append({"id": r["id"], "text": S.scrub(text, names)[-1500:], "choice": r["luke"],
+                    "note": S.scrub(luke_words(r.get("luke_note")), names)})
+    return out
+
+
+# 2026-12-23 Luke 放行回测：自己手里的旧选择当不当例子。结果见 docs/2026-12-21-evolution-next-plan.md
+OWN_DEFAULT = False
+
+
 # Luke 2026-10-26 选了 B：例子带上他补的原话。2026-10-26 回测：同样 128 题各跑两遍，现状 107、105，带原话加规律 108、107，所以默认开
 NOTES_DEFAULT = True
 
@@ -240,11 +262,13 @@ def build_prompt(question, options, context, examples, with_sources=False, notes
 
 
 def judge(question, options, context="", client="", before="", with_sources=None, notes=None, basis=None,
-          profile="", choices_file="", level=0):
+          profile="", choices_file="", level=0, own=None):
     with_sources = SOURCES_DEFAULT if with_sources is None else with_sources
     notes = NOTES_DEFAULT if notes is None else notes
     basis = BASIS_DEFAULT if basis is None else basis
     pool = load_choices(choices_file, before, client)
+    if OWN_DEFAULT if own is None else own:
+        pool += own_choices(before or now().isoformat(timespec="seconds"), client)
     examples = []
     if pool:
         idx = E.Index(pool)
@@ -408,13 +432,27 @@ def cmd_backtest(a):
     E.load_env()
     import l3_eval as L
     import concurrent.futures as cf
-    rows = [r for r in read_jsonl(E.PRIVATE / "l3" / "decisions.jsonl") if r["choice"] in r["options"]][-a.n:]
+    own = None if a.own == "default" else a.own == "on"
+    if a.set == "asks":   # 真实提问：带当时的背景重答一遍，只用答案更早记下的题当例子
+        rows = [r for r in read_jsonl(ASKS) if r.get("luke") in (r.get("options") or {})][-a.n:]
+    else:
+        rows = [r for r in read_jsonl(E.PRIVATE / "l3" / "decisions.jsonl") if r["choice"] in r["options"]][-a.n:]
     with_sources = SOURCES_DEFAULT if a.sources == "default" else a.sources == "on"
     notes = NOTES_DEFAULT if a.notes == "default" else a.notes == "on"
     basis = BASIS_DEFAULT if a.basis == "default" else a.basis
     profile = Path(a.profile_file).read_text() if a.profile_file else ""
 
     def one(r):
+        if a.set == "asks":
+            try:
+                return {"id": r["id"], "luke": r["luke"], "rec": r.get("choice", ""), "by": r.get("recorded_by", "session"),
+                        "was_must": r.get("must_ask_luke"),
+                        **judge(r["question"], r["options"], r.get("context", ""), r.get("client", ""), before=r["at"],
+                                with_sources=with_sources, notes=notes, basis=basis, profile=profile,
+                                choices_file=a.choices_file, own=own)}
+            except Exception as e:
+                print(f"  {r['id']} 出错：{e}", file=sys.stderr)
+                return None
         q = L.strip_rec(r["question"] if r["kind"] == "ask_tool" else r["question"][-2500:])
         opts = {k: L.strip_rec(v) or f"选项 {k}" for k, v in r["options"].items()}
         try:
@@ -484,6 +522,8 @@ def main():
     p.add_argument("--basis", choices=["old", "roots", "default"], default="default",
                    help="old：现在的写法；roots：先按第一性原理、递弱代偿和原则下判断，旧选择只当参考")
     p.add_argument("--label", default="", help="结果文件名里的标记，默认按开关自动起")
+    p.add_argument("--set", choices=["decisions", "asks"], default="decisions", help="用哪批题：会话里抽的旧选择，或真实提问里 Luke 答过的")
+    p.add_argument("--own", choices=["on", "off", "default"], default="default", help="自己手里的旧选择当不当例子")
     a = ap.parse_args()
     {"ask": cmd_ask, "record": cmd_record, "report": cmd_report, "backtest": cmd_backtest,
      "taste": cmd_taste, "profile": cmd_profile, "quiz": cmd_quiz, "quiz-answer": cmd_quiz_answer}[a.cmd](a)
